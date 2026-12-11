@@ -28,3 +28,5 @@ jobs:
         run: node --check frontend/integration.js
       - name: Check HTML file exists and is non-empty
         run: test -s frontend/index.html
+
+# Re-run validation on the latest frontend/backend tree.
