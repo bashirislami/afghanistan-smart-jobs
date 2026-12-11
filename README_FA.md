@@ -75,3 +75,8 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --env-file .env
 ## وضعیت آزمایش
 
 فایل‌های Python از نظر نحوی بررسی می‌شوند و JavaScript باید با Node بررسی شود. همگام‌سازی زنده از این محیط به‌جای سرور واقعی کاربر اجرا نشده است؛ نتیجه نهایی scraping به دسترسی شبکه هاست و تغییرات جاری ACBAR وابسته است.
+
+
+## استقرار رایگان مرحله اول
+
+راهنمای استقرار FastAPI روی Render Free همراه با PostgreSQL روی Neon Free در فایل [`DEPLOY_FREE_FA.md`](DEPLOY_FREE_FA.md) است. برای این روش از شاخه `deployment/free-hosting` استفاده کنید. فایل راهنمای Railway فقط برای روش قدیمی است و در این مسیر استفاده نمی‌شود.
