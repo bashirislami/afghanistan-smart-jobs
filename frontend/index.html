@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کاریاب هوشمند افغانستان | پلتفرم جامع استخدام اداری و NGO</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #1d6fa5;
+            --accent: #0f9f8f;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #f7f8fa;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 60px;
+        }
+
+        /* Header & Tabs */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+        .header-inner { max-width: 1140px; margin: 0 auto; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .brand { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .stats-pill { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; }
+
+        .nav-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.84rem;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .nav-btn.active { background: white; color: var(--primary); font-weight: 700; }
+
+        /* Layout & Cards */
+        .container { max-width: 1140px; margin: 18px auto; padding: 0 14px; }
+        .section { display: none; animation: fadeIn 0.25s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 18px rgba(15,23,42,0.045);
+        }
+        h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+        h3 { font-size: 0.98rem; color: var(--text); margin: 14px 0 8px; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+        input, select, textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.88rem;
+            background: #fff;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15,76,129,0.1); }
+
+        /* Buttons */
+        .btn {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+        /* Job Cards */
+        .job-card { border-right: 4px solid var(--primary); display: flex; flex-direction: column; gap: 8px; }
+        .job-card.external { border-right-color: var(--warning); }
+        .job-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+        .job-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+        .badge { padding: 3px 9px; border-radius: 20px; font-size: 0.74rem; font-weight: 600; }
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-orange { background: #fef3c7; color: #b45309; }
+        .badge-green { background: #d1fae5; color: #047857; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .job-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.83rem; color: var(--muted); }
+        .job-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+        /* AI Chat Assistant */
+        .chat-shell{max-width:860px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:20px;min-height:72vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(15,23,42,.05)}
+        .chat-top{padding:15px 20px;border-bottom:1px solid #edf0f4;font-weight:650;color:#202938}
+        .chat-box{flex:1;min-height:390px;max-height:58vh;overflow-y:auto;background:#fff;padding:22px;display:flex;flex-direction:column;gap:20px}
+        .msg{max-width:min(86%,680px);padding:12px 16px;border-radius:18px;font-size:.94rem;line-height:1.8;white-space:pre-wrap}
+        .msg-ai{background:#f4f5f7;color:#202938;align-self:flex-start;border-bottom-right-radius:5px}
+        .msg-user{background:#e9f2ff;color:#172554;align-self:flex-end;border-bottom-left-radius:5px}
+        .chat-composer{margin:12px 18px 18px;border:1px solid #d1d5db;border-radius:26px;padding:8px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+        .chat-composer input{border:0!important;box-shadow:none!important;outline:none;flex:1;min-width:0;padding:11px 12px;font-size:.96rem;background:transparent}
+        .chat-icon-btn{width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer;background:#f1f3f5;color:#303846}
+        .chat-send{background:#202938;color:white}
+        .chat-icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+        .chat-icon-btn.listening{background:#fee2e2;color:#b91c1c;animation:pulse 1s infinite}
+        /* Video-call avatar */
+        .video-call-btn{width:auto!important;padding:0 14px!important;border-radius:22px!important;display:flex!important;gap:7px;background:#0f766e!important;color:#fff!important;font-size:.82rem;font-weight:700}
+        .video-call-btn svg{stroke:#fff!important}
+        .avatar-call-overlay{position:fixed;inset:0;z-index:9999;background:rgba(8,15,28,.88);display:none;align-items:center;justify-content:center;padding:14px}
+        .avatar-call-overlay.open{display:flex}
+        .avatar-call-panel{width:min(920px,100%);height:min(760px,94vh);background:#101827;border:1px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#fff;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+        .avatar-call-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#172235;border-bottom:1px solid rgba(255,255,255,.1)}
+        .avatar-call-head strong{font-size:1rem}.avatar-call-head small{display:block;color:#aab6c8;font-size:.75rem;margin-top:3px}
+        .avatar-stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 35%,#34445d 0%,#1b2739 48%,#101827 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+        #avatar-3d{width:100%;height:100%;min-height:340px;position:absolute;inset:0}
+        #avatar-3d canvas{width:100%!important;height:100%!important;display:block}
+        .avatar-loading{position:absolute;z-index:2;color:#e5edf8;text-align:center;padding:20px;max-width:420px;line-height:1.8}
+        .avatar-loading.hidden{display:none}
+        .self-preview{position:absolute;right:16px;bottom:16px;width:clamp(105px,22%,190px);aspect-ratio:4/3;object-fit:cover;border:2px solid rgba(255,255,255,.75);border-radius:14px;background:#263449;z-index:3;transform:scaleX(-1)}
+        .call-status{position:absolute;left:16px;bottom:20px;z-index:3;background:rgba(5,12,24,.72);border:1px solid rgba(255,255,255,.12);padding:7px 11px;border-radius:20px;font-size:.78rem;color:#e2e8f0}
+        .call-note{padding:8px 14px;background:#172235;color:#cbd5e1;font-size:.72rem;line-height:1.7;text-align:center}
+        .avatar-call-actions{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;background:#111c2d}
+        .call-action{border:0;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;color:white;background:#334155;cursor:pointer;font-size:1.1rem}
+        .call-action.active{background:#0f766e}.call-action.end{background:#dc2626}.call-action:disabled{opacity:.45;cursor:not-allowed}
+        .call-action-label{font-size:.67rem;color:#cbd5e1;text-align:center;margin-top:4px}
+        .call-action-wrap{display:flex;flex-direction:column;align-items:center;min-width:55px}
+        @media(max-width:600px){.avatar-call-overlay{padding:0}.avatar-call-panel{height:100dvh;border-radius:0}.avatar-call-head{padding:12px}.avatar-call-actions{padding:12px 8px;gap:7px}.call-action{width:44px;height:44px}.call-note{font-size:.68rem}}
+        .screening-card{border:1px solid #dbe4f0;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff,#f8fbff);margin:16px 0}
+        .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+        .score-item{background:#fff;border:1px solid #e5eaf1;border-radius:12px;padding:11px}
+        .score-item label{margin-bottom:7px}
+        .score-item input{width:100%}
+        .admin-stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+        .admin-stat strong{display:block;font-size:1.45rem;color:#1d4ed8}
+        .chat-controls{display:flex;gap:8px}
+        .mic-btn{background:#f1f3f5;color:#303846;width:42px;height:42px;flex-shrink:0}
+        .mic-btn.listening { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Standard English CV Preview Paper */
+        .cv-paper {
+            background: white;
+            color: #111;
+            padding: 32px;
+            border: 1px solid #cbd5e1;
+            direction: ltr;
+            text-align: left;
+            max-width: 800px;
+            margin: 15px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .cv-paper * { font-family: Arial, Helvetica, sans-serif; }
+        .cv-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f4c81; padding-bottom: 12px; margin-bottom: 14px; gap: 15px; }
+        .cv-header-left { display: flex; align-items: center; gap: 14px; }
+        .cv-photo { width: 75px; height: 75px; border-radius: 6px; object-fit: cover; border: 1px solid #cbd5e1; display: none; }
+        .cv-name { font-size: 1.45rem; font-weight: 700; color: #0f4c81; text-transform: uppercase; }
+        .cv-role { font-size: 0.95rem; color: #475569; font-weight: 600; }
+        .cv-contact { font-size: 0.82rem; color: #334155; text-align: right; }
+        .cv-sec-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0f4c81;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 3px;
+            margin: 14px 0 8px;
+            letter-spacing: 0.5px;
+        }
+        .cv-item { margin-bottom: 9px; font-size: 0.85rem; }
+        .cv-item-head { display: flex; justify-content: space-between; font-weight: 700; }
+        .cv-item-sub { color: #475569; font-style: italic; font-size: 0.82rem; }
+
+        /* HR Table */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        th, td { padding: 10px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 700; color: var(--primary); }
+
+        /* Print / PDF Mode */
+        @media print {
+            body * { visibility: hidden; }
+            #cv-printable, #cv-printable * { visibility: visible; }
+            #cv-printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+                padding: 10px;
+                margin: 0;
+            }
+        }
+
+        .nav-btn,.btn,input,select,textarea,.card { transition: all .18s ease; }
+        .nav-btn { border-radius: 10px; }
+        .nav-btn:hover { background: rgba(255,255,255,.26); }
+        .card:hover { border-color:#d7e0ec; }
+        .icon { width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:none; }
+        .job-card.is-closed { opacity:.72; border-right-color:#94a3b8; }
+        .job-card.is-new { border-top:2px solid #2563eb; }
+        .status-line { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+        .application-group { border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:12px 0;background:#fff; }
+        .application-group h3 { margin-top:0;color:#1d4ed8; }
+        .hr-actions { display:flex;gap:6px;flex-wrap:wrap; }
+        .hr-screening-note{display:flex;align-items:center;gap:13px;padding:16px 18px;margin:16px 0;border:1px solid #dbeafe;border-radius:18px;background:linear-gradient(120deg,#f0f7ff,#f7fbff);}
+        .hr-screening-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#2563eb;color:#fff;font-weight:800;letter-spacing:.5px;flex:none;box-shadow:0 5px 14px #2563eb30}
+        .hr-screening-note strong{color:#174ea6;font-size:.95rem}.hr-screening-note p{font-size:.8rem;color:#64748b;margin-top:3px;line-height:1.7}
+        .hr-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0}
+        .hr-summary-item{background:#fff;border:1px solid #e7edf5;border-radius:15px;padding:12px;box-shadow:0 4px 14px #0f172a08;min-width:0}
+        .hr-summary-item span{display:block;color:#64748b;font-size:.72rem}.hr-summary-item strong{display:block;font-size:1.35rem;margin-top:4px;color:#172554}
+        .hr-job-groups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.hr-job-chip{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:8px 12px;font-size:.78rem;color:#334155}
+        .hr-applicant-list{display:grid;grid-template-columns:1fr;gap:13px}
+        .hr-app-card{background:#fff;border:1px solid #e5eaf1;border-radius:20px;padding:17px;box-shadow:0 7px 22px #0f172a08;position:relative;overflow:hidden}
+        .hr-app-card:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#94a3b8}.hr-app-card.status-Approved:before{background:#16a34a}.hr-app-card.status-Interview:before{background:#2563eb}.hr-app-card.status-Shortlisted:before{background:#7c3aed}.hr-app-card.status-Rejected:before{background:#dc2626}
+        .hr-app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.hr-app-name{font-size:1.02rem;font-weight:800;color:#172554}.hr-app-job{font-size:.86rem;color:#2563eb;font-weight:700;margin-top:4px}
+        .hr-app-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}.hr-meta-box{background:#f8fafc;border:1px solid #edf1f6;border-radius:12px;padding:9px;min-width:0}.hr-meta-box small{display:block;color:#64748b;font-size:.68rem}.hr-meta-box b{display:block;font-size:.8rem;color:#334155;overflow-wrap:anywhere;margin-top:3px}
+        .hr-status{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 11px;font-size:.75rem;font-weight:800;white-space:nowrap}.hr-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.st-Review{background:#fff7ed;color:#c2410c}.st-Approved{background:#dcfce7;color:#15803d}.st-Interview{background:#dbeafe;color:#1d4ed8}.st-Rejected{background:#fee2e2;color:#b91c1c}.st-Shortlisted{background:#ede9fe;color:#6d28d9}
+        .hr-score{font-size:.74rem;color:#64748b;margin-top:9px}.hr-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid #edf1f5}.hr-card-actions .btn{flex:1 1 auto;min-width:105px}
+        @media(max-width:640px){.hr-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hr-app-card{padding:14px}.hr-app-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hr-screening-note{align-items:flex-start}.hr-card-actions .btn{min-width:calc(50% - 7px)}}
+        @media(min-width:900px){.hr-applicant-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .website-result { padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin:8px 0; }
+        @media(max-width:640px){ .top-bar{align-items:flex-start;gap:8px}.brand{font-size:1rem}.card{padding:14px}.cv-paper{padding:18px} }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="top-bar">
+            <div class="brand">کاریاب هوشمند افغانستان</div>
+            <div class="stats-pill" id="job-counter">4 بست فعال</div>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('jobs-tab', this)">جستجوی بست‌ها</button>
+            <button class="nav-btn" onclick="switchTab('ai-tab', this)">️ دستیار هوشمند (صوتی/متنی)</button>
+            <button class="nav-btn" onclick="switchTab('cv-tab', this)"> رزومه‌ساز و خروجی PDF</button>
+            <button class="nav-btn" onclick="switchTab('hr-tab', this)"> پنل کارفرما (HR)</button>
+            <button class="nav-btn" onclick="switchTab('admin-tab', this)">پنل مدیر کل</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- 1. JOB BOARD SECTION -->
+    <div id="jobs-tab" class="section active">
+        <div class="card">
+            <h2>جستجوی کارهای اداری، شرکت‌ها و موسسات (NGO)</h2>
+            <div class="grid-3">
+                <div class="form-group">
+                    <input type="text" id="search-kw" placeholder="عنوان وظیفه یا سازمان (Finance, Admin, IT)..." oninput="renderJobs()">
+                </div>
+                <div class="form-group">
+                    <select id="filter-prov" onchange="renderJobs()"><option value="">همه ولایات افغانستان</option>
+<option value="Badakhshan">بدخشان (Badakhshan)</option>
+<option value="Badghis">بادغیس (Badghis)</option>
+<option value="Baghlan">بغلان (Baghlan)</option>
+<option value="Balkh">بلخ (Balkh)</option>
+<option value="Bamyan">بامیان (Bamyan)</option>
+<option value="Daykundi">دایکندی (Daykundi)</option>
+<option value="Farah">فراه (Farah)</option>
+<option value="Faryab">فاریاب (Faryab)</option>
+<option value="Ghazni">غزنی (Ghazni)</option>
+<option value="Ghor">غور (Ghor)</option>
+<option value="Helmand">هلمند (Helmand)</option>
+<option value="Herat">هرات (Herat)</option>
+<option value="Jowzjan">جوزجان (Jowzjan)</option>
+<option value="Kabul">کابل (Kabul)</option>
+<option value="Kandahar">قندهار (Kandahar)</option>
+<option value="Kapisa">کاپیسا (Kapisa)</option>
+<option value="Khost">خوست (Khost)</option>
+<option value="Kunar">کنر (Kunar)</option>
+<option value="Kunduz">کندز (Kunduz)</option>
+<option value="Laghman">لغمان (Laghman)</option>
+<option value="Logar">لوگر (Logar)</option>
+<option value="Nangarhar">ننگرهار (Nangarhar)</option>
+<option value="Nimroz">نیمروز (Nimroz)</option>
+<option value="Nuristan">نورستان (Nuristan)</option>
+<option value="Paktia">پکتیا (Paktia)</option>
+<option value="Paktika">پکتیکا (Paktika)</option>
+<option value="Panjshir">پنجشیر (Panjshir)</option>
+<option value="Parwan">پروان (Parwan)</option>
+<option value="Samangan">سمنگان (Samangan)</option>
+<option value="Sar-e Pol">سرپل (Sar-e Pol)</option>
+<option value="Takhar">تخار (Takhar)</option>
+<option value="Uruzgan">ارزگان (Uruzgan)</option>
+<option value="Wardak">میدان وردک (Wardak)</option>
+<option value="Zabul">زابل (Zabul)</option>
+</select>
+                </div>
+                <div class="form-group">
+                    <select id="filter-cat" onchange="renderJobs()">
+                        <option value="">همه دسته‌بندی‌ها</option>
+                        <option value="Finance">مالی، حسابداری و بانکداری</option>
+                        <option value="Admin">اداری و مدیریت دفتر</option><option value="HR">منابع انسانی و استخدام</option>
+                        <option value="IT">فناوری اطلاعات، نرم‌افزار و مخابرات</option><option value="Field">ساحوی، پروژه و نظارت</option>
+                        <option value="Health">صحت، طب و پرستاری</option><option value="Education">تعلیم و تربیه و آموزش</option>
+                        <option value="Engineering">انجنیری، ساختمان و زیربنا</option><option value="Logistics">لوجستیک، ترانسپورت و تدارکات</option>
+                        <option value="Procurement">تدارکات و خریداری</option><option value="Agriculture">زراعت، مالداری و محیط زیست</option>
+                        <option value="Humanitarian">امور بشردوستانه و کمک‌رسانی</option><option value="Security">امنیت و محافظت</option>
+                        <option value="Communication">رسانه، ارتباطات و روابط عامه</option><option value="Legal">حقوق، قانون و پالیسی</option>
+                        <option value="Research">تحقیق، ارزیابی و آمار</option><option value="Sales">فروش، بازاریابی و تجارت</option>
+                        <option value="CustomerService">خدمات مشتریان و تماس‌سنتر</option><option value="Other">سایر بخش‌ها</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div id="jobs-list"></div>
+    </div>
+
+    <!-- 2. AI SMART ASSISTANT SECTION -->
+    <div id="ai-tab" class="section">
+        <div class="chat-shell">
+            <div class="chat-top">دستیار هوشمند کاریابی</div>
+            <div class="chat-box" id="chat-box">
+                <div class="msg msg-ai">سلام! برای یافتن بست مناسب، عنوان وظیفه، مهارت‌ها و ولایت مورد نظر خود را بنویسید یا با میکروفون بیان کنید.</div>
+            </div>
+            <div class="chat-composer">
+                <button class="chat-icon-btn" id="mic-btn" onclick="startVoice()" title="ضبط صدا" aria-label="ضبط صدا"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"></path></svg></button>
+                <button class="chat-icon-btn video-call-btn" onclick="openAvatarCall()" title="تماس تصویری با دستیار" aria-label="تماس تصویری"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3z"></path></svg><span>تماس</span></button>
+                <input type="text" id="chat-input" placeholder="پیام خود را بنویسید..." onkeypress="if(event.key==='Enter') sendChat()">
+                <button class="chat-icon-btn chat-send" onclick="sendChat()" title="ارسال پیام" aria-label="ارسال"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI video-call interface -->
+    <div id="avatar-call" class="avatar-call-overlay" role="dialog" aria-modal="true" aria-label="تماس تصویری با دستیار">
+        <div class="avatar-call-panel">
+            <div class="avatar-call-head">
+                <div><strong>دستیار هوشمند کاریابی</strong><small>تماس تصویری آزمایشی</small></div>
+                <button class="call-action" onclick="closeAvatarCall()" aria-label="بستن تماس">✕</button>
+            </div>
+            <div class="avatar-stage">
+                <div id="avatar-3d"></div>
+                <div id="avatar-loading" class="avatar-loading">در حال بارگذاری آواتار سه‌بعدی…<br><small>برای نمایش آواتار، اتصال اینترنت لازم است.</small></div>
+                <video id="self-preview" class="self-preview" autoplay muted playsinline hidden></video>
+                <div id="call-status" class="call-status">آماده اتصال</div>
+            </div>
+            <div class="call-note">نسخه رایگان: آواتار سه‌بعدی با پلک‌زدن و حرکت لب در صورت اتصال صدای دستیار. در این پروژه فعلاً صدای پاسخ با گفتار مرورگر پخش می‌شود؛ همگام‌سازی واقعی لب و حرکت شانه هنوز به موتور صوتی زنده نیاز دارد.</div>
+            <div class="avatar-call-actions">
+                <div class="call-action-wrap"><button id="call-mic" class="call-action" onclick="toggleCallMic()" aria-label="فعال کردن میکروفون">🎙</button><span class="call-action-label">میکروفون</span></div>
+                <div class="call-action-wrap"><button id="call-camera" class="call-action" onclick="toggleCallCamera()" aria-label="فعال کردن دوربین">▣</button><span class="call-action-label">دوربین</span></div>
+                <div class="call-action-wrap"><button id="call-speaker" class="call-action active" onclick="toggleCallSpeaker()" aria-label="خاموش کردن صدا">🔊</button><span class="call-action-label">بلندگو</span></div>
+                <div class="call-action-wrap"><button class="call-action end" onclick="closeAvatarCall()" aria-label="پایان تماس">☎</button><span class="call-action-label">پایان تماس</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. STANDARD CV BUILDER & PDF EXPORT SECTION -->
+    <div id="cv-tab" class="section">
+        <div class="card">
+            <h2>فرم پروفایل کارجو و رزومه‌ساز استاندارد (مورد تایید شرکت‌ها و NGOها)</h2>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>نام کامل (Full Name - English)</label>
+                    <input type="text" id="cv-name" value="Ahmad Bashir Ahmadi" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>عنوان شغلی هدف (Target Role)</label>
+                    <input type="text" id="cv-role" value="Finance & Admin Officer" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>شماره تماس / واتس‌اپ</label>
+                    <input type="text" id="cv-phone" value="+93 799 000 000" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>ایمیل رسمی (Email)</label>
+                    <input type="email" id="cv-email" value="ahmad.ahmadi@example.com" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>ولایت (Province)</label>
+                    <select id="cv-province" onchange="updateCV()"><option value="Badakhshan">بدخشان (Badakhshan)</option>
+<option value="Badghis">بادغیس (Badghis)</option>
+<option value="Baghlan">بغلان (Baghlan)</option>
+<option value="Balkh">بلخ (Balkh)</option>
+<option value="Bamyan">بامیان (Bamyan)</option>
+<option value="Daykundi">دایکندی (Daykundi)</option>
+<option value="Farah">فراه (Farah)</option>
+<option value="Faryab">فاریاب (Faryab)</option>
+<option value="Ghazni">غزنی (Ghazni)</option>
+<option value="Ghor">غور (Ghor)</option>
+<option value="Helmand">هلمند (Helmand)</option>
+<option value="Herat">هرات (Herat)</option>
+<option value="Jowzjan">جوزجان (Jowzjan)</option>
+<option value="Kabul">کابل (Kabul)</option>
+<option value="Kandahar">قندهار (Kandahar)</option>
+<option value="Kapisa">کاپیسا (Kapisa)</option>
+<option value="Khost">خوست (Khost)</option>
+<option value="Kunar">کنر (Kunar)</option>
+<option value="Kunduz">کندز (Kunduz)</option>
+<option value="Laghman">لغمان (Laghman)</option>
+<option value="Logar">لوگر (Logar)</option>
+<option value="Nangarhar">ننگرهار (Nangarhar)</option>
+<option value="Nimroz">نیمروز (Nimroz)</option>
+<option value="Nuristan">نورستان (Nuristan)</option>
+<option value="Paktia">پکتیا (Paktia)</option>
+<option value="Paktika">پکتیکا (Paktika)</option>
+<option value="Panjshir">پنجشیر (Panjshir)</option>
+<option value="Parwan">پروان (Parwan)</option>
+<option value="Samangan">سمنگان (Samangan)</option>
+<option value="Sar-e Pol">سرپل (Sar-e Pol)</option>
+<option value="Takhar">تخار (Takhar)</option>
+<option value="Uruzgan">ارزگان (Uruzgan)</option>
+<option value="Wardak">میدان وردک (Wardak)</option>
+<option value="Zabul">زابل (Zabul)</option>
+</select>
+                </div>
+                <div class="form-group">
+                    <label>بالاترین مدرک تحصیلی</label>
+                    <select id="cv-highest-edu">
+                        <option value="Bachelor">Bachelor (لیسانس)</option>
+                        <option value="Master">Master (ماستری)</option>
+                        <option value="Diploma">Diploma (دیپلم)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>زبان‌ها و سطح تسلط (Languages)</label>
+                    <input type="text" id="cv-langs" value="Dari (Native), Pashto (Fluent), English (Fluent)" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>عکس پروفایل (فشرده‌سازی خودکار زیر ۳۰ کیلوبایت)</label>
+                    <input type="file" accept="image/*" onchange="compressAndLoadPhoto(event)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>خلاصه معرفی حرفه‌ای (Professional Summary) — <button type="button" class="btn btn-outline btn-sm" onclick="insertSmartSummary()"> درج متن استاندارد آماده</button></label>
+                <textarea id="cv-summary" rows="3" oninput="updateCV()">Dedicated Finance and Admin Officer with over 4 years of experience working with national and international NGOs in Afghanistan. Skilled in budgeting, financial reporting, procurement, and office administration.</textarea>
+            </div>
+
+            <h3>سوابق کاری (Work Experience)</h3>
+            <div id="exp-inputs"></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addExp()">+ افزودن سابقه کاری دیگر</button>
+
+            <h3>تحصیلات (Education)</h3>
+            <div id="edu-inputs"></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addEdu()">+ افزودن مدرک تحصیلی</button>
+
+            <div class="grid-2" style="margin-top:12px;">
+                <div class="form-group">
+                    <label>مهارت‌های کلیدی (Skills - با کاما جدا کنید)</label>
+                    <input type="text" id="cv-skills" value="QuickBooks, MS Excel (Advanced), Financial Reporting, Procurement, HR Management" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label>معرف‌ها (References - ضروری برای NGOها)</label>
+                    <input type="text" id="cv-ref" value="Available upon request / Mohammad Karimi - Finance Manager (+93 700 111 222)" oninput="updateCV()">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+                <button class="btn btn-accent" onclick="saveApplicantProfile()"> ذخیره پروفایل در سیستم</button>
+                <button class="btn btn-primary" onclick="window.print()"> دانلود مستقیم فایل PDF رزومه</button>
+            </div>
+        </div>
+
+        <!-- LIVE ENGLISH CV PREVIEW -->
+        <div class="card">
+            <h2>پیش‌نمایش زنده قالب استاندارد بین‌المللی (آماده چاپ و PDF)</h2>
+            <div class="cv-paper" id="cv-printable">
+                <div class="cv-header">
+                    <div class="cv-header-left">
+                        <img id="out-photo" class="cv-photo" alt="Profile Photo">
+                        <div>
+                            <div class="cv-name" id="out-name">AHMAD BASHIR AHMADI</div>
+                            <div class="cv-role" id="out-role">Finance & Admin Officer</div>
+                        </div>
+                    </div>
+                    <div class="cv-contact">
+                        <div id="out-phone">+93 799 000 000</div>
+                        <div id="out-email">ahmad.ahmadi@example.com</div>
+                        <div><span id="out-province">Kabul</span>, Afghanistan</div>
+                    </div>
+                </div>
+
+                <div class="cv-sec-title">Professional Summary</div>
+                <p id="out-summary" style="font-size:0.86rem; color:#1e293b;"></p>
+
+                <div class="cv-sec-title">Work Experience</div>
+                <div id="out-exp-list"></div>
+
+                <div class="cv-sec-title">Education</div>
+                <div id="out-edu-list"></div>
+
+                <div class="cv-sec-title">Core Skills & Languages</div>
+                <div style="font-size:0.85rem;">
+                    <p><strong>Skills:</strong> <span id="out-skills"></span></p>
+                    <p style="margin-top:4px;"><strong>Languages:</strong> <span id="out-langs"></span></p>
+                </div>
+
+                <div class="cv-sec-title">References</div>
+                <p id="out-ref" style="font-size:0.85rem; color:#334155;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. EMPLOYER / HR DASHBOARD SECTION -->
+    <div id="hr-tab" class="section">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h2 style="margin:0; border:none;"> پنل مدیریت منابع انسانی (HR) - غربالگری رزومه‌ها</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="togglePostJobForm()"> ثبت آگهی جدید شرکت</button>
+                    <button class="btn btn-accent btn-sm" onclick="exportHRCSV()"> خروجی اکسل (CSV)</button>
+                </div>
+            </div>
+
+            <!-- Post Internal Job Form -->
+            <div id="hr-post-box" style="display:none; background:#f8fafc; padding:14px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:15px;">
+                <h3>انتشار بست شغلی جدید توسط شرکت/موسسه</h3>
+                <div class="grid-3">
+                    <input type="text" id="hr-j-title" placeholder="عنوان بست (مثلاً: Admin Officer)">
+                    <input type="text" id="hr-j-org" placeholder="نام شرکت یا موسسه">
+                    <select id="hr-j-prov"><option value="Badakhshan">بدخشان (Badakhshan)</option>
+<option value="Badghis">بادغیس (Badghis)</option>
+<option value="Baghlan">بغلان (Baghlan)</option>
+<option value="Balkh">بلخ (Balkh)</option>
+<option value="Bamyan">بامیان (Bamyan)</option>
+<option value="Daykundi">دایکندی (Daykundi)</option>
+<option value="Farah">فراه (Farah)</option>
+<option value="Faryab">فاریاب (Faryab)</option>
+<option value="Ghazni">غزنی (Ghazni)</option>
+<option value="Ghor">غور (Ghor)</option>
+<option value="Helmand">هلمند (Helmand)</option>
+<option value="Herat">هرات (Herat)</option>
+<option value="Jowzjan">جوزجان (Jowzjan)</option>
+<option value="Kabul">کابل (Kabul)</option>
+<option value="Kandahar">قندهار (Kandahar)</option>
+<option value="Kapisa">کاپیسا (Kapisa)</option>
+<option value="Khost">خوست (Khost)</option>
+<option value="Kunar">کنر (Kunar)</option>
+<option value="Kunduz">کندز (Kunduz)</option>
+<option value="Laghman">لغمان (Laghman)</option>
+<option value="Logar">لوگر (Logar)</option>
+<option value="Nangarhar">ننگرهار (Nangarhar)</option>
+<option value="Nimroz">نیمروز (Nimroz)</option>
+<option value="Nuristan">نورستان (Nuristan)</option>
+<option value="Paktia">پکتیا (Paktia)</option>
+<option value="Paktika">پکتیکا (Paktika)</option>
+<option value="Panjshir">پنجشیر (Panjshir)</option>
+<option value="Parwan">پروان (Parwan)</option>
+<option value="Samangan">سمنگان (Samangan)</option>
+<option value="Sar-e Pol">سرپل (Sar-e Pol)</option>
+<option value="Takhar">تخار (Takhar)</option>
+<option value="Uruzgan">ارزگان (Uruzgan)</option>
+<option value="Wardak">میدان وردک (Wardak)</option>
+<option value="Zabul">زابل (Zabul)</option>
+</select>
+                    <select id="hr-j-cat">
+                        <option value="Admin">اداری و مدیریت دفتر</option><option value="HR">منابع انسانی و استخدام</option><option value="Finance">مالی، حسابداری و بانکداری</option><option value="IT">فناوری اطلاعات و مخابرات</option><option value="Field">ساحوی و پروژه</option><option value="Health">صحت و طب</option><option value="Education">تعلیم و تربیه</option><option value="Engineering">انجنیری و ساختمان</option><option value="Logistics">لوجستیک و ترانسپورت</option><option value="Procurement">تدارکات</option><option value="Agriculture">زراعت و مالداری</option><option value="Humanitarian">امور بشردوستانه</option><option value="Security">امنیت</option><option value="Communication">رسانه و ارتباطات</option><option value="Legal">حقوق و قانون</option><option value="Research">تحقیق و ارزیابی</option><option value="Sales">فروش و بازاریابی</option><option value="CustomerService">خدمات مشتریان</option><option value="Other">سایر</option>
+                    </select>
+                    <input type="text" id="hr-j-req" placeholder="شرایط (مثلاً: لیسانس + ۲ سال سابقه)">
+                    <input type="date" id="hr-j-date" value="2026-12-30">
+                </div>
+                <textarea id="hr-j-desc" rows="2" placeholder="شرح وظایف..." style="margin-top:8px;"></textarea>
+                <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="publishInternalJob()"> انتشار آگهی داخلی</button>
+            </div>
+
+            <div class="hr-screening-note">
+                <div class="hr-screening-mark">AI</div>
+                <div><strong>غربالگری خودکار درخواست‌ها فعال است</strong><p>پس از ثبت درخواست، تکمیل بودن رزومه، تحصیلات، تجربه و مهارت‌ها بررسی اولیه می‌شود. نتیجه در کارت هر متقاضی نمایش داده می‌شود؛ تصمیم نهایی استخدام با مسئول HR است.</p></div>
+            </div>
+
+            <!-- HR Filters -->
+            <div class="grid-2" style="margin-bottom:12px;">
+                <select id="hr-filter-prov" onchange="renderHR()"><option value="">همه ولایات افغانستان</option>
+<option value="Badakhshan">بدخشان (Badakhshan)</option>
+<option value="Badghis">بادغیس (Badghis)</option>
+<option value="Baghlan">بغلان (Baghlan)</option>
+<option value="Balkh">بلخ (Balkh)</option>
+<option value="Bamyan">بامیان (Bamyan)</option>
+<option value="Daykundi">دایکندی (Daykundi)</option>
+<option value="Farah">فراه (Farah)</option>
+<option value="Faryab">فاریاب (Faryab)</option>
+<option value="Ghazni">غزنی (Ghazni)</option>
+<option value="Ghor">غور (Ghor)</option>
+<option value="Helmand">هلمند (Helmand)</option>
+<option value="Herat">هرات (Herat)</option>
+<option value="Jowzjan">جوزجان (Jowzjan)</option>
+<option value="Kabul">کابل (Kabul)</option>
+<option value="Kandahar">قندهار (Kandahar)</option>
+<option value="Kapisa">کاپیسا (Kapisa)</option>
+<option value="Khost">خوست (Khost)</option>
+<option value="Kunar">کنر (Kunar)</option>
+<option value="Kunduz">کندز (Kunduz)</option>
+<option value="Laghman">لغمان (Laghman)</option>
+<option value="Logar">لوگر (Logar)</option>
+<option value="Nangarhar">ننگرهار (Nangarhar)</option>
+<option value="Nimroz">نیمروز (Nimroz)</option>
+<option value="Nuristan">نورستان (Nuristan)</option>
+<option value="Paktia">پکتیا (Paktia)</option>
+<option value="Paktika">پکتیکا (Paktika)</option>
+<option value="Panjshir">پنجشیر (Panjshir)</option>
+<option value="Parwan">پروان (Parwan)</option>
+<option value="Samangan">سمنگان (Samangan)</option>
+<option value="Sar-e Pol">سرپل (Sar-e Pol)</option>
+<option value="Takhar">تخار (Takhar)</option>
+<option value="Uruzgan">ارزگان (Uruzgan)</option>
+<option value="Wardak">میدان وردک (Wardak)</option>
+<option value="Zabul">زابل (Zabul)</option>
+</select>
+                <select id="hr-filter-status" onchange="renderHR()">
+                    <option value="">فیلتر بر اساس وضعیت (همه)</option>
+                    <option value="Review">در حال بررسی</option>
+                    <option value="Approved">تأیید شده</option>
+                    <option value="Interview">دعوت به مصاحبه</option>
+                    <option value="Rejected">رد شده</option>
+                    <option value="Shortlisted">شارت‌لیست</option>
+                </select>
+            </div>
+
+            <div id="hr-summary" class="hr-summary-grid"></div>
+            <div id="hr-job-groups" class="hr-job-groups"></div>
+            <div id="hr-applicant-list" class="hr-applicant-list"></div>
+        </div>
+    </div>
+
+    <!-- 5. ADMIN EXTERNAL JOB IMPORTER SECTION -->
+    <div id="admin-tab" class="section">
+        <div class="card">
+            <h2>پنل مدیر کل سامانه</h2>
+            <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">مرکز مدیریت آگهی‌ها و اتصال منابع. پس از نشر بک‌اند و تنظیم رمز مدیر، دریافت بست‌ها و بانک اطلاعاتی مرکزی فعال می‌شود.</p>
+            <div class="grid-3" style="margin-bottom:18px">
+                <div class="admin-stat">مجموع بست‌ها<strong id="admin-total-jobs">0</strong></div>
+                <div class="admin-stat">بست‌های باز<strong id="admin-open-jobs">0</strong></div>
+                <div class="admin-stat">درخواست‌های ثبت‌شده<strong id="admin-total-apps">0</strong></div>
+            </div>
+            <div class="screening-card" style="margin:16px 0">
+                <h3 style="margin-top:0">اتصال به بانک اطلاعاتی و هوش مصنوعی</h3>
+                <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">آدرس بک‌اند را پس از نشر سرور وارد کنید. رمز مدیر فقط در نشست فعلی مرورگر نگهداری می‌شود.</p>
+                <div class="grid-2">
+                    <div class="form-group"><label>آدرس API سرور</label><input id="api-base" type="url" placeholder="https://your-api-domain.example"></div>
+                    <div class="form-group"><label>رمز مدیر برای همگام‌سازی منابع</label><input id="api-admin-token" type="password" autocomplete="off" placeholder="ADMIN_TOKEN"></div>
+                </div>
+                <div class="job-actions">
+                    <button class="btn btn-outline btn-sm" onclick="saveApiSettings()">ذخیره تنظیمات</button>
+                    <button class="btn btn-primary btn-sm" onclick="testApiConnection()">آزمایش اتصال</button>
+                    <button class="btn btn-accent btn-sm" onclick="loadJobsFromAPI(true)">دریافت بست‌های سرور</button>
+                    <button class="btn btn-warning btn-sm" onclick="syncExternalJobs()">همگام‌سازی بست‌های ACBAR</button>
+                </div>
+                <p id="api-status" role="status" style="font-size:.82rem;margin-top:10px;color:#64748b">سرور هنوز تنظیم یا آزمایش نشده است.</p>
+            </div>
+            <h3>ثبت و انتشار بست از منابع بیرونی</h3>
+            <p style="font-size:.84rem;color:var(--muted);margin-bottom:12px">پس از بررسی آگهی در منبع اصلی، اطلاعات و ایمیل درخواست را وارد کنید تا در فهرست عمومی بست‌ها نمایش داده شود.</p>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>عنوان وظیفه (Job Title)</label>
+                    <input type="text" id="adm-title" placeholder="مثلاً: Project Finance Officer">
+                </div>
+                <div class="form-group">
+                    <label>نام شرکت یا موسسه (Organization)</label>
+                    <input type="text" id="adm-org" placeholder="مثلاً: Save the Children / UNICEF">
+                </div>
+                <div class="form-group">
+                    <label>ولایت (Province)</label>
+                    <select id="adm-prov"><option value="Badakhshan">بدخشان (Badakhshan)</option>
+<option value="Badghis">بادغیس (Badghis)</option>
+<option value="Baghlan">بغلان (Baghlan)</option>
+<option value="Balkh">بلخ (Balkh)</option>
+<option value="Bamyan">بامیان (Bamyan)</option>
+<option value="Daykundi">دایکندی (Daykundi)</option>
+<option value="Farah">فراه (Farah)</option>
+<option value="Faryab">فاریاب (Faryab)</option>
+<option value="Ghazni">غزنی (Ghazni)</option>
+<option value="Ghor">غور (Ghor)</option>
+<option value="Helmand">هلمند (Helmand)</option>
+<option value="Herat">هرات (Herat)</option>
+<option value="Jowzjan">جوزجان (Jowzjan)</option>
+<option value="Kabul">کابل (Kabul)</option>
+<option value="Kandahar">قندهار (Kandahar)</option>
+<option value="Kapisa">کاپیسا (Kapisa)</option>
+<option value="Khost">خوست (Khost)</option>
+<option value="Kunar">کنر (Kunar)</option>
+<option value="Kunduz">کندز (Kunduz)</option>
+<option value="Laghman">لغمان (Laghman)</option>
+<option value="Logar">لوگر (Logar)</option>
+<option value="Nangarhar">ننگرهار (Nangarhar)</option>
+<option value="Nimroz">نیمروز (Nimroz)</option>
+<option value="Nuristan">نورستان (Nuristan)</option>
+<option value="Paktia">پکتیا (Paktia)</option>
+<option value="Paktika">پکتیکا (Paktika)</option>
+<option value="Panjshir">پنجشیر (Panjshir)</option>
+<option value="Parwan">پروان (Parwan)</option>
+<option value="Samangan">سمنگان (Samangan)</option>
+<option value="Sar-e Pol">سرپل (Sar-e Pol)</option>
+<option value="Takhar">تخار (Takhar)</option>
+<option value="Uruzgan">ارزگان (Uruzgan)</option>
+<option value="Wardak">میدان وردک (Wardak)</option>
+<option value="Zabul">زابل (Zabul)</option>
+</select>
+                </div>
+                <div class="form-group">
+                    <label>بخش (Category)</label>
+                    <select id="adm-cat">
+                        <option value="Finance">مالی، حسابداری و بانکداری</option>
+                        <option value="Admin">اداری و مدیریت دفتر</option><option value="HR">منابع انسانی و استخدام</option>
+                        <option value="IT">فناوری اطلاعات، نرم‌افزار و مخابرات</option><option value="Field">ساحوی، پروژه و نظارت</option>
+                        <option value="Health">صحت، طب و پرستاری</option><option value="Education">تعلیم و تربیه و آموزش</option>
+                        <option value="Engineering">انجنیری، ساختمان و زیربنا</option><option value="Logistics">لوجستیک، ترانسپورت و تدارکات</option>
+                        <option value="Procurement">تدارکات و خریداری</option><option value="Agriculture">زراعت، مالداری و محیط زیست</option>
+                        <option value="Humanitarian">امور بشردوستانه و کمک‌رسانی</option><option value="Security">امنیت و محافظت</option>
+                        <option value="Communication">رسانه، ارتباطات و روابط عامه</option><option value="Legal">حقوق، قانون و پالیسی</option>
+                        <option value="Research">تحقیق، ارزیابی و آمار</option><option value="Sales">فروش، بازاریابی و تجارت</option>
+                        <option value="CustomerService">خدمات مشتریان و تماس‌سنتر</option><option value="Other">سایر بخش‌ها</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ایمیل رسمی ارسال رزومه (Apply Email)</label>
+                    <input type="email" id="adm-email" placeholder="jobs@organization.org">
+                </div>
+                <div class="form-group">
+                    <label>منبع آگهی و لینک اصلی (ACBAR / Jobs.af / UN / سایر)</label>
+                    <input type="url" id="adm-url" placeholder="https://www.acbar.org/jobs/...">
+                </div>
+                <div class="form-group">
+                    <label>حداقل شرایط تحصیلی و سابقه کار</label>
+                    <input type="text" id="adm-req" placeholder="مثلاً: لیسانس اقتصاد + ۳ سال سابقه">
+                </div>
+                <div class="form-group">
+                    <label>تاریخ ختم درخواست (Closing Date)</label>
+                    <input type="date" id="adm-date" value="2026-12-28">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>شرح خلاصه وظایف و راهنمای ارسال</label>
+                <textarea id="adm-desc" rows="3" placeholder="جزئیات بست و نکات مهم ایمیل (مثل درج Vacancy Number در Subject)..."></textarea>
+            </div>
+            <button class="btn btn-warning" onclick="addExternalJob()">ثبت و انتشار در لیست بست‌ها</button>
+            <div class="screening-card" style="margin-top:18px">
+                <strong>وضعیت به‌روزرسانی منابع</strong>
+                <p style="font-size:.85rem;color:var(--muted);margin-top:7px">اتصال زنده منابع از طریق بک‌اند انجام می‌شود. در این بسته همگام‌سازی دستی ACBAR آماده است؛ برای زمان‌بندی خودکار باید سرویس سرور همیشه روشن باشد و زمان‌بندی آن فعال گردد.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Initial Dataset (Internal + External NGO Jobs)
+    const initialJobs = [];
+
+    let jobs = JSON.parse(localStorage.getItem('af_smart_jobs_v2')) || initialJobs;
+    const DEMO_JOB_TITLES = new Set(['Finance & Admin Officer','Field Project Coordinator','IT & Database Support Officer','HR & Recruitment Assistant']);
+    jobs = jobs.filter(j => !DEMO_JOB_TITLES.has(j.title));
+    localStorage.setItem('af_smart_jobs_v2', JSON.stringify(jobs));
+    jobs.forEach(j => { if (j.isOpen === undefined) j.isOpen = true; if (!j.createdAt) j.createdAt = Number(j.id) || Date.now(); });
+    let applications = JSON.parse(localStorage.getItem('af_smart_apps_v2')) || [
+        { id: 101, name: "Zahra Mohammadi", jobTitle: "Finance & Admin Officer", jobId: 1, province: "Kabul", edu: "Bachelor", phone: "+93 788 222 333", cv: null, appliedAt: Date.now()-1000, status: "Shortlisted" }
+    ];
+
+    let experiences = [
+        { title: "Admin & Finance Assistant", org: "Central Highlands Development NGO", period: "2023 - Present", desc: "Managed petty cash, procurement documents, and monthly financial reporting." }
+    ];
+    let educations = [
+        { degree: "Bachelor of Business Administration (BBA)", uni: "Kabul University", year: "2022" }
+    ];
+
+    // Switch Navigation Tabs
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+        if (tabId === 'hr-tab') renderHR();
+    }
+
+    // Render Job Listings
+    function renderJobs() {
+        const listEl = document.getElementById('jobs-list');
+        const kw = document.getElementById('search-kw').value.toLowerCase();
+        const prov = document.getElementById('filter-prov').value;
+        const cat = document.getElementById('filter-cat').value;
+        jobs.forEach(j=>{if(j.deadline && j.deadline < new Date().toISOString().slice(0,10)) j.isOpen=false;});
+        const filtered = [...jobs].sort((a,b) => (b.createdAt || b.id) - (a.createdAt || a.id)).filter(j => {
+            const matchKw = j.title.toLowerCase().includes(kw) || j.org.toLowerCase().includes(kw) || (j.desc||'').toLowerCase().includes(kw);
+            return matchKw && (!prov || j.province === prov) && (!cat || j.category === cat);
+        });
+        document.getElementById('job-counter').innerText = `${jobs.filter(j=>j.isOpen!==false).length} بست باز`;
+        if (!filtered.length) { listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">هیچ بست شغلی با این مشخصات یافت نشد.</div>`; return; }
+        listEl.innerHTML = filtered.map(j => `
+            <div class="card job-card ${j.isExternal ? 'external' : ''} ${j.isOpen===false ? 'is-closed' : 'is-new'}">
+                <div class="job-head"><div><div class="job-title">${j.title}</div><div style="font-size:.88rem;font-weight:600;color:#475569">${j.org}</div></div>
+                <span class="badge ${j.isOpen===false?'badge-red':(j.isExternal?'badge-orange':'badge-green')}">${j.isOpen===false?'بسته شده':(j.isExternal?'آگهی منبع خارجی':'آگهی مستقیم')}</span></div>
+                <div class="job-meta"><span>ولایت: <strong>${j.province}</strong></span><span>بخش: <strong>${j.category}</strong></span><span>شرایط: ${j.req}</span><span>تاریخ ختم: ${j.deadline}</span>${j.applyEmail?`<span>ایمیل درخواست: <strong dir="ltr">${j.applyEmail}</strong></span>`:''}</div>
+                <p style="font-size:.86rem;color:#334155">${j.desc||''}</p>
+                <div class="job-actions">
+                    ${j.isOpen===false ? '' : (j.isExternal ? `<button class="btn btn-primary btn-sm" onclick="applyByEmail('${j.applyEmail}', '${j.title}', '${j.org}')">ارسال درخواست با ایمیل</button>${j.sourceUrl?`<a href="${j.sourceUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">صفحه منبع آگهی</a>`:''}` : `<button class="btn btn-accent btn-sm" onclick="easyApply('${j.title}', ${j.id})">ارسال سریع رزومه</button>`)}
+                    <button class="btn btn-outline btn-sm" onclick="toggleJobStatus(${j.id})">${j.isOpen===false?'بازکردن بست':'بستن بست'}</button>
+                </div>
+            </div>`).join('');
+    }
+
+    function collectCVData() {
+        return {
+            name: document.getElementById('cv-name').value, role: document.getElementById('cv-role').value,
+            phone: document.getElementById('cv-phone').value, email: document.getElementById('cv-email').value,
+            province: document.getElementById('cv-province').value, education: document.getElementById('cv-highest-edu').value,
+            languages: document.getElementById('cv-langs').value, summary: document.getElementById('cv-summary').value,
+            skills: document.getElementById('cv-skills').value, references: document.getElementById('cv-ref').value,
+            experiences: JSON.parse(JSON.stringify(experiences)), educations: JSON.parse(JSON.stringify(educations)),
+            photo: document.getElementById('out-photo').src || ''
+        };
+    }
+
+    // Internal Easy Apply
+    function easyApply(jobTitle, jobId) {
+        const name = document.getElementById('cv-name').value || "کارجوی مهمان";
+        const phone = document.getElementById('cv-phone').value || "+93 700 000 000";
+        const province = document.getElementById('cv-province').value || "Kabul";
+        const edu = document.getElementById('cv-highest-edu').value || "Bachelor";
+
+        const cvSnapshot = collectCVData();
+        const autoScreen = autoScreenApplicant(cvSnapshot, jobs.find(j => String(j.id) === String(jobId)));
+        applications.unshift({
+            id: Date.now(), name, jobTitle, jobId: jobId || null, province, edu, phone,
+            email: document.getElementById('cv-email').value, cv: cvSnapshot,
+            appliedAt: Date.now(), status: autoScreen.status, autoScreen
+        });
+        localStorage.setItem('af_smart_apps_v2', JSON.stringify(applications));
+        updateAdminStats();
+        alert(` رزومه شما (${name}) با موفقیت برای بست «${jobTitle}» ارسال شد و در پنل HR ثبت گردید.`);
+    }
+
+    // External Email Apply with Auto Cover Letter
+    function applyByEmail(email, title, org) {
+        const name = document.getElementById('cv-name').value;
+        const phone = document.getElementById('cv-phone').value;
+        const subject = encodeURIComponent(`Application for ${title} - ${name}`);
+        const body = encodeURIComponent(
+`Dear Hiring Manager at ${org},
+
+I am writing to express my strong interest in the ${title} position. Please find my updated CV attached to this email for your review.
+
+Best regards,
+${name}
+Phone: ${phone}`
+        );
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+
+    // Video-call controls: the free avatar is rendered locally in the browser.
+    let avatarCameraStream = null;
+    let callRecognition = null;
+    let callMicActive = false;
+    let callCameraActive = false;
+    let callSpeakerActive = true;
+    let avatarModuleReady = false;
+
+    async function openAvatarCall(){
+        const overlay=document.getElementById('avatar-call');
+        overlay.classList.add('open');
+        document.body.style.overflow='hidden';
+        document.getElementById('call-status').textContent='در حال آماده‌سازی آواتار…';
+        if(window.initFreeTalkingAvatar){
+            try{await window.initFreeTalkingAvatar();avatarModuleReady=true;}
+            catch(e){document.getElementById('avatar-loading').classList.remove('hidden');document.getElementById('avatar-loading').innerHTML='آواتار آنلاین بارگذاری نشد.<br><small>اتصال اینترنت یا پشتیبانی WebGL را بررسی کنید.</small>';document.getElementById('call-status').textContent='آواتار در دسترس نیست';}
+        }else{
+            document.getElementById('avatar-loading').innerHTML='در حال دریافت موتور آواتار…<br><small>اگر این پیام باقی ماند، مرورگر یا اتصال اینترنت را بررسی کنید.</small>';
+        }
+    }
+
+    async function toggleCallCamera(){
+        const video=document.getElementById('self-preview');
+        const btn=document.getElementById('call-camera');
+        if(callCameraActive){
+            if(avatarCameraStream) avatarCameraStream.getTracks().forEach(t=>t.stop());
+            avatarCameraStream=null;video.srcObject=null;video.hidden=true;callCameraActive=false;btn.classList.remove('active');
+            document.getElementById('call-status').textContent='دوربین خاموش است';return;
+        }
+        try{
+            avatarCameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+            video.srcObject=avatarCameraStream;video.hidden=false;callCameraActive=true;btn.classList.add('active');
+            document.getElementById('call-status').textContent='دوربین فعال است';
+        }catch(e){alert('دسترسی دوربین داده نشد. اجازه Camera را در مرورگر فعال کنید.');}
+    }
+
+    function toggleCallMic(){
+        const btn=document.getElementById('call-mic');
+        const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+        if(callMicActive){if(callRecognition){try{callRecognition.stop();}catch(e){}}callMicActive=false;btn.classList.remove('active');document.getElementById('call-status').textContent='میکروفون خاموش است';return;}
+        if(!SR){alert('تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از Chrome استفاده کنید.');return;}
+        callRecognition=new SR();callRecognition.lang='fa-IR';callRecognition.continuous=true;callRecognition.interimResults=false;
+        callRecognition.onresult=(event)=>{const last=event.results[event.results.length-1];if(last.isFinal){const input=document.getElementById('chat-input');input.value=last[0].transcript;sendChat();document.getElementById('call-status').textContent='گفتار دریافت شد';}};
+        callRecognition.onerror=()=>{callMicActive=false;btn.classList.remove('active');document.getElementById('call-status').textContent='خطا در میکروفون';};
+        callRecognition.onend=()=>{if(callMicActive){try{callRecognition.start();}catch(e){}}};
+        try{callRecognition.start();callMicActive=true;btn.classList.add('active');document.getElementById('call-status').textContent='در حال شنیدن صدای شما…';}catch(e){alert('میکروفون فعال نشد.');}
+    }
+
+    function toggleCallSpeaker(){
+        callSpeakerActive=!callSpeakerActive;
+        const btn=document.getElementById('call-speaker');btn.classList.toggle('active',callSpeakerActive);btn.textContent=callSpeakerActive?'🔊':'🔇';
+        if(!callSpeakerActive&&window.speechSynthesis)window.speechSynthesis.cancel();
+    }
+
+    function closeAvatarCall(){
+        const overlay=document.getElementById('avatar-call');overlay.classList.remove('open');document.body.style.overflow='';
+        if(callMicActive&&callRecognition){try{callRecognition.stop();}catch(e){}}callMicActive=false;
+        document.getElementById('call-mic').classList.remove('active');
+        if(avatarCameraStream)avatarCameraStream.getTracks().forEach(t=>t.stop());avatarCameraStream=null;
+        const video=document.getElementById('self-preview');video.srcObject=null;video.hidden=true;callCameraActive=false;document.getElementById('call-camera').classList.remove('active');
+        if(window.speechSynthesis)window.speechSynthesis.cancel();
+    }
+
+    function speakCallReply(html){
+        if(!callSpeakerActive||!document.getElementById('avatar-call').classList.contains('open')||!window.speechSynthesis)return;
+        const textOnly=String(html).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,' و ').replace(/\s+/g,' ').trim();
+        if(!textOnly)return;
+        window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(textOnly);utterance.lang='fa-IR';utterance.rate=.94;
+        const voices=window.speechSynthesis.getVoices();const faVoice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('fa'));if(faVoice)utterance.voice=faVoice;
+        utterance.onstart=()=>{document.getElementById('call-status').textContent='دستیار در حال پاسخ‌گویی است…';};
+        utterance.onend=()=>{if(callMicActive)document.getElementById('call-status').textContent='در حال شنیدن صدای شما…';else document.getElementById('call-status').textContent='پاسخ تمام شد';};
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // AI Assistant (Natural Language Search + Voice)
+    function sendChat() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        addChatMsg(text, 'user');
+        input.value = '';
+
+        setTimeout(() => {
+            const replyHtml = analyzeUserRequest(text);
+            addChatMsg(replyHtml, 'ai');
+            speakCallReply(replyHtml);
+        }, 350);
+    }
+
+    function addChatMsg(html, sender) {
+        const box = document.getElementById('chat-box');
+        const div = document.createElement('div');
+        div.className = `msg msg-${sender}`;
+        div.innerHTML = html;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function analyzeUserRequest(query) {
+        const q = query.toLowerCase();
+        let prov = "";
+        let cat = "";
+
+        const provinceNames = {"بدخشان":"Badakhshan","بادغیس":"Badghis","بغلان":"Baghlan","بلخ":"Balkh","مزار":"Balkh","بامیان":"Bamyan","دایکندی":"Daykundi","فراه":"Farah","فاریاب":"Faryab","غزنی":"Ghazni","غور":"Ghor","هلمند":"Helmand","هرات":"Herat","جوزجان":"Jowzjan","کابل":"Kabul","قندهار":"Kandahar","کاپیسا":"Kapisa","خوست":"Khost","کنر":"Kunar","کندز":"Kunduz","لغمان":"Laghman","لوگر":"Logar","ننگرهار":"Nangarhar","نیمروز":"Nimroz","نورستان":"Nuristan","پکتیا":"Paktia","پکتیکا":"Paktika","پنجشیر":"Panjshir","پروان":"Parwan","سمنگان":"Samangan","سرپل":"Sar-e Pol","تخار":"Takhar","ارزگان":"Uruzgan","وردک":"Wardak","میدان وردک":"Wardak","زابل":"Zabul"};
+        const englishProvinces = ["Badakhshan","Badghis","Baghlan","Balkh","Bamyan","Daykundi","Farah","Faryab","Ghazni","Ghor","Helmand","Herat","Jowzjan","Kabul","Kandahar","Kapisa","Khost","Kunar","Kunduz","Laghman","Logar","Nangarhar","Nimroz","Nuristan","Paktia","Paktika","Panjshir","Parwan","Samangan","Sar-e Pol","Takhar","Uruzgan","Wardak","Zabul"];
+        const matchedFa = Object.keys(provinceNames).find(name=>q.includes(name));
+        prov = matchedFa ? provinceNames[matchedFa] : (englishProvinces.find(name=>q.includes(name.toLowerCase())) || "");
+
+        if (q.includes("مالی") || q.includes("حسابدار") || q.includes("اقتصاد") || q.includes("finance")) cat = "Finance";
+        else if (q.includes("اداری") || q.includes("منابع انسانی") || q.includes("دفتری") || q.includes("admin") || q.includes("hr")) cat = "Admin";
+        else if (q.includes("کمپیوتر") || q.includes("آی تی") || q.includes("برنامه") || q.includes("it")) cat = "IT";
+        else if (q.includes("ساحوی") || q.includes("پروژه") || q.includes("موسسه") || q.includes("field")) cat = "Field";
+
+        const results = jobs.filter(j => (!prov || j.province === prov) && (!cat || j.category === cat));
+
+        if (results.length === 0) {
+            return `متأسفانه فعلاً بست دقیقی با این مشخصات پیدا نشد. می‌توانید در تب <strong>«جستجوی بست‌ها»</strong> همه ولایات را بررسی کنید.`;
+        }
+
+        const cards = results.map(r => `
+            <div style="background:#f1f5f9; padding:8px 10px; border-radius:8px; margin-top:6px; border-right:3px solid #0f4c81;">
+                <strong>${r.title}</strong> — ${r.org} (${r.province})<br>
+                <span style="font-size:0.78rem; color:#475569;">
+                    ${r.isExternal ? ' ایمیل ارسال CV: ' + r.applyEmail : ' ثبت مستقیم در اپلیکیشن'}
+                </span>
+            </div>
+        `).join('');
+
+        return `بر اساس صحبت شما، <strong>${results.length} بست مرتبط</strong> پیدا کردم:${cards}`;
+    }
+
+    function startVoice() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert("مرورگر شما از تبدیل گفتار به متن پشتیبانی نمی‌کند. لطفاً از گوگل کروم استفاده کنید یا متن را تایپ نمایید.");
+            return;
+        }
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'fa-IR';
+        const micBtn = document.getElementById('mic-btn');
+        micBtn.classList.add('listening');
+
+        recognition.onresult = (e) => {
+            document.getElementById('chat-input').value = e.results[0][0].transcript;
+            micBtn.classList.remove('listening');
+            sendChat();
+        };
+        recognition.onerror = () => micBtn.classList.remove('listening');
+        recognition.onend = () => micBtn.classList.remove('listening');
+        recognition.start();
+    }
+
+    // CV Builder & Client-Side Image Compression
+    function compressAndLoadPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxSize = 180;
+                canvas.width = maxSize;
+                canvas.height = maxSize;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, maxSize, maxSize);
+                const compressedDataUrl = canvas.toDataURL('image/webp', 0.6);
+                const outImg = document.getElementById('out-photo');
+                outImg.src = compressedDataUrl;
+                outImg.style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function insertSmartSummary() {
+        const role = document.getElementById('cv-role').value || "Administrative & Finance Officer";
+        document.getElementById('cv-summary').value = `Results-driven ${role} with strong organizational, analytical, and communication skills. Proven track record of supporting office operations, compliance, and reporting in fast-paced corporate and NGO environments in Afghanistan.`;
+        updateCV();
+    }
+
+    function renderCVInputs() {
+        document.getElementById('exp-inputs').innerHTML = experiences.map((e, i) => `
+            <div class="grid-2" style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #e2e8f0;">
+                <input type="text" placeholder="Job Title" value="${e.title}" oninput="experiences[${i}].title=this.value; updateCV()">
+                <input type="text" placeholder="Organization" value="${e.org}" oninput="experiences[${i}].org=this.value; updateCV()">
+                <input type="text" placeholder="Period (e.g. 2023 - Present)" value="${e.period}" oninput="experiences[${i}].period=this.value; updateCV()">
+                <input type="text" placeholder="Key Responsibilities" value="${e.desc}" oninput="experiences[${i}].desc=this.value; updateCV()">
+            </div>
+        `).join('');
+
+        document.getElementById('edu-inputs').innerHTML = educations.map((ed, i) => `
+            <div class="grid-3" style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #e2e8f0;">
+                <input type="text" placeholder="Degree" value="${ed.degree}" oninput="educations[${i}].degree=this.value; updateCV()">
+                <input type="text" placeholder="University / Institute" value="${ed.uni}" oninput="educations[${i}].uni=this.value; updateCV()">
+                <input type="text" placeholder="Graduation Year" value="${ed.year}" oninput="educations[${i}].year=this.value; updateCV()">
+            </div>
+        `).join('');
+    }
+
+    function addExp() {
+        experiences.push({ title: "Project Assistant", org: "Organization Name", period: "2021 - 2023", desc: "Assisted in field data collection and administrative reporting." });
+        renderCVInputs();
+        updateCV();
+    }
+
+    function addEdu() {
+        educations.push({ degree: "Diploma in English & Computer", uni: "Institute Name", year: "2019" });
+        renderCVInputs();
+        updateCV();
+    }
+
+    function updateCV() {
+        document.getElementById('out-name').innerText = document.getElementById('cv-name').value;
+        document.getElementById('out-role').innerText = document.getElementById('cv-role').value;
+        document.getElementById('out-phone').innerText = document.getElementById('cv-phone').value;
+        document.getElementById('out-email').innerText = document.getElementById('cv-email').value;
+        document.getElementById('out-province').innerText = document.getElementById('cv-province').value;
+        document.getElementById('out-summary').innerText = document.getElementById('cv-summary').value;
+        document.getElementById('out-skills').innerText = document.getElementById('cv-skills').value;
+        document.getElementById('out-langs').innerText = document.getElementById('cv-langs').value;
+        document.getElementById('out-ref').innerText = document.getElementById('cv-ref').value;
+
+        document.getElementById('out-exp-list').innerHTML = experiences.map(e => `
+            <div class="cv-item">
+                <div class="cv-item-head"><span>${e.title}</span><span>${e.period}</span></div>
+                <div class="cv-item-sub">${e.org}</div>
+                <div style="margin-top:2px; color:#334155;">• ${e.desc}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('out-edu-list').innerHTML = educations.map(ed => `
+            <div class="cv-item">
+                <div class="cv-item-head"><span>${ed.degree}</span><span>${ed.year}</span></div>
+                <div class="cv-item-sub">${ed.uni}</div>
+            </div>
+        `).join('');
+    }
+
+    function saveApplicantProfile() {
+        alert(" پروفایل و رزومه شما ذخیره شد! اکنون می‌توانید در بخش «جستجوی بست‌ها» با یک کلیک درخواست بفرستید.");
+    }
+
+    // HR Dashboard Functions
+    function togglePostJobForm() {
+        const box = document.getElementById('hr-post-box');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function publishInternalJob() {
+        const title = document.getElementById('hr-j-title').value.trim();
+        const org = document.getElementById('hr-j-org').value.trim();
+        if (!title || !org) { alert("عنوان بست و نام شرکت را وارد کنید."); return; }
+
+        jobs.unshift({
+            id: Date.now(),
+            createdAt: Date.now(), isOpen: true,
+            title,
+            org,
+            province: document.getElementById('hr-j-prov').value,
+            category: document.getElementById('hr-j-cat').value,
+            req: document.getElementById('hr-j-req').value || "Bachelor Degree",
+            deadline: document.getElementById('hr-j-date').value,
+            isExternal: false,
+            applyEmail: "",
+            sourceUrl: "",
+            desc: document.getElementById('hr-j-desc').value || "Standard office position."
+        });
+        localStorage.setItem('af_smart_jobs_v2', JSON.stringify(jobs));
+        renderJobs(); updateAdminStats();
+        togglePostJobForm();
+        alert(" آگهی شرکت شما با موفقیت منتشر شد.");
+    }
+
+    function statusInfo(status){
+        const map={Pending:['در حال بررسی','Review'],Review:['در حال بررسی','Review'],Approved:['تأیید شده','Approved'],Interview:['دعوت به مصاحبه','Interview'],Rejected:['رد شده','Rejected'],Shortlisted:['شارت‌لیست','Shortlisted']};
+        return map[status]||map.Review;
+    }
+    function escapeHR(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function autoScreenApplicant(cv,job){
+        // Rule-based preliminary completeness/fit check; not a substitute for human hiring judgment.
+        let score=0,checks=[];
+        if(cv && cv.name && cv.name.trim()){score+=10;checks.push('نام ثبت شده');}
+        if(cv && cv.phone && cv.phone.trim()){score+=10;checks.push('شماره تماس موجود');}
+        if(cv && cv.education && !/select|انتخاب/i.test(cv.education)){score+=20;checks.push('تحصیلات ثبت شده');}
+        if(cv && cv.summary && cv.summary.trim().length>=25){score+=15;checks.push('خلاصه رزومه تکمیل');}
+        if(cv && cv.skills && cv.skills.trim().length>=8){score+=15;checks.push('مهارت‌ها ثبت شده');}
+        if(cv && Array.isArray(cv.experiences) && cv.experiences.length){score+=20;checks.push('سابقه کاری درج شده');}
+        if(cv && Array.isArray(cv.educations) && cv.educations.length){score+=10;checks.push('جزئیات تحصیلات موجود');}
+        const status=score>=80?'Shortlisted':score>=60?'Approved':'Review';
+        return {score,status,checks};
+    }
+    function renderHR() {
+        const host=document.getElementById('hr-applicant-list'); if(!host)return;
+        const fProv=document.getElementById('hr-filter-prov').value;
+        const fStat=document.getElementById('hr-filter-status').value;
+        const sorted=[...applications].sort((a,b)=>(b.appliedAt||b.id)-(a.appliedAt||a.id));
+        const filtered=sorted.filter(a=>(!fProv||a.province===fProv)&&(!fStat||([ 'Pending','Review' ].includes(fStat)?['Pending','Review'].includes(a.status):a.status===fStat)));
+        const counts={Review:0,Approved:0,Interview:0,Rejected:0,Shortlisted:0};
+        applications.forEach(a=>{const k=['Pending','Review'].includes(a.status)?'Review':a.status;if(counts[k]!==undefined)counts[k]++;});
+        document.getElementById('hr-summary').innerHTML=[['کل درخواست‌ها',applications.length],['در حال بررسی',counts.Review],['تأیید شده',counts.Approved],['مصاحبه',counts.Interview],['شارت‌لیست',counts.Shortlisted]].map(x=>`<div class="hr-summary-item"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+        const groups=new Map();filtered.forEach(a=>{const key=a.jobId||a.jobTitle||'بدون عنوان';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);});
+        document.getElementById('hr-job-groups').innerHTML=[...groups.entries()].map(([key,items])=>{const title=jobs.find(j=>String(j.id)===String(key))?.title||items[0].jobTitle||'بدون عنوان';return `<div class="hr-job-chip"><b>${escapeHR(title)}</b> <span>· ${items.length} درخواست</span></div>`;}).join('');
+        host.innerHTML=filtered.map(app=>{
+            const idx=applications.findIndex(x=>x.id===app.id);const [label,st]=statusInfo(app.status);
+            const cv=app.cv||{};const screening=app.autoScreen||autoScreenApplicant(cv,jobs.find(j=>String(j.id)===String(app.jobId)));
+            return `<article class="hr-app-card status-${st}">
+                <div class="hr-app-top"><div><div class="hr-app-name">${escapeHR(app.name||'متقاضی')}</div><div class="hr-app-job">${escapeHR(app.jobTitle||'بست نامشخص')}</div></div><span class="hr-status st-${st}">${label}</span></div>
+                <div class="hr-app-meta"><div class="hr-meta-box"><small>ولایت</small><b>${escapeHR(app.province||'ثبت نشده')}</b></div><div class="hr-meta-box"><small>تحصیلات</small><b>${escapeHR(app.edu||cv.education||'ثبت نشده')}</b></div><div class="hr-meta-box"><small>تماس / واتس‌اپ</small><b>${escapeHR(app.phone||'ثبت نشده')}</b></div></div>
+                <div class="hr-score">نتیجه بررسی اولیه خودکار: <b>${screening.score}/100</b> · ${escapeHR((screening.checks||[]).join('، ')||'اطلاعات رزومه ناکافی است')}</div>
+                <div class="hr-score">تاریخ درخواست: ${app.appliedAt?new Date(app.appliedAt).toLocaleString('fa-AF'):'—'}</div>
+                <div class="hr-card-actions">${app.cv?`<button class="btn btn-outline btn-sm" onclick="viewApplicantCV(${idx})">مشاهده رزومه</button><button class="btn btn-primary btn-sm" onclick="downloadApplicantPDF(${idx})">خروجی PDF</button>`:'<span class="badge badge-orange">رزومه کامل موجود نیست</span>'}
+                <button class="btn btn-accent btn-sm" onclick="setAppStatus(${idx},'Approved')">تأیید</button><button class="btn btn-primary btn-sm" onclick="setAppStatus(${idx},'Interview')">مصاحبه</button><button class="btn btn-outline btn-sm" onclick="setAppStatus(${idx},'Shortlisted')">شارت‌لیست</button><button class="btn btn-danger btn-sm" onclick="setAppStatus(${idx},'Rejected')">رد</button></div>
+            </article>`;
+        }).join('')||'<div class="card" style="text-align:center;color:#64748b;padding:28px">درخواستی با این فیلتر پیدا نشد.</div>';
+        updateAdminStats();
+    }
+
+    function toggleJobStatus(id) {
+        const job = jobs.find(j => j.id === id); if (!job) return;
+        job.isOpen = job.isOpen === false;
+        localStorage.setItem('af_smart_jobs_v2', JSON.stringify(jobs));
+        renderJobs(); updateAdminStats();
+    }
+
+    function applicantCVHtml(cv) {
+        if (!cv) return '<p>رزومه کامل برای این درخواست ثبت نشده است.</p>';
+        const esc = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        return `<div class="cv-paper" id="cv-printable"><div class="cv-header"><div><div class="cv-name">${esc(cv.name)}</div><div class="cv-role">${esc(cv.role)}</div></div><div class="cv-contact">${esc(cv.phone)}<br>${esc(cv.email)}<br>${esc(cv.province)}, Afghanistan</div></div>
+        <div class="cv-sec-title">Professional Summary</div><p>${esc(cv.summary)}</p>
+        <div class="cv-sec-title">Work Experience</div>${(cv.experiences||[]).map(e=>`<div class="cv-item"><b>${esc(e.title)} — ${esc(e.period)}</b><div>${esc(e.org)}</div><p>${esc(e.desc)}</p></div>`).join('')}
+        <div class="cv-sec-title">Education</div>${(cv.educations||[]).map(e=>`<div class="cv-item"><b>${esc(e.degree)} (${esc(e.year)})</b><div>${esc(e.uni)}</div></div>`).join('')}
+        <div class="cv-sec-title">Skills & Languages</div><p><b>Skills:</b> ${esc(cv.skills)}</p><p><b>Languages:</b> ${esc(cv.languages)}</p><div class="cv-sec-title">References</div><p>${esc(cv.references)}</p></div>`;
+    }
+
+    function openApplicantCV(idx, printNow=false) {
+        const app = applications[idx]; if (!app || !app.cv) return;
+        const w = window.open('', '_blank'); if (!w) { alert('اجازه بازشدن پنجره جدید را بدهید.'); return; }
+        if (printNow) w.onload = () => w.print();
+        w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Applicant CV</title><style>body{font-family:Arial,sans-serif;background:#f1f5f9;padding:20px}.cv-paper{background:#fff;color:#111;padding:32px;max-width:800px;margin:auto;direction:ltr;text-align:left}.cv-header{display:flex;justify-content:space-between;border-bottom:2px solid #2563eb;padding-bottom:12px}.cv-name{font-size:24px;font-weight:bold;color:#2563eb}.cv-role,.cv-contact{color:#475569}.cv-sec-title{font-weight:bold;color:#2563eb;border-bottom:1px solid #cbd5e1;margin:18px 0 8px;padding-bottom:4px}.cv-item{margin:10px 0}@media print{body{background:#fff;padding:0}.cv-paper{box-shadow:none;max-width:none;padding:10mm}}</style></head><body>'+applicantCVHtml(app.cv)+'</body></html>'); w.document.close();
+    }
+    function viewApplicantCV(idx) { openApplicantCV(idx, false); }
+    function downloadApplicantPDF(idx) { openApplicantCV(idx, true); }
+
+    function setAppStatus(idx, status) {
+        if(!applications[idx])return;
+        applications[idx].status = status;
+        applications[idx].statusUpdatedAt = Date.now();
+        localStorage.setItem('af_smart_apps_v2', JSON.stringify(applications));
+        renderHR();
+    }
+
+    function exportHRCSV() {
+        let csv = "Applicant Name,Job Title,Province,Education,Phone,Status\n";
+        applications.forEach(a => {
+            csv += `"${a.name}","${a.jobTitle}","${a.province}","${a.edu || 'Bachelor'}","${a.phone}","${a.status}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "HR_Shortlist_Afghanistan.csv";
+        link.click();
+    }
+
+    // Admin External Job Importer
+    function addExternalJob() {
+        const title = document.getElementById('adm-title').value.trim();
+        const org = document.getElementById('adm-org').value.trim();
+        const email = document.getElementById('adm-email').value.trim();
+        if (!title || !org || !email) {
+            alert("لطفاً عنوان وظیفه، نام سازمان و ایمیل رسمی ارسال رزومه را وارد کنید.");
+            return;
+        }
+        jobs.unshift({
+            id: Date.now(),
+            createdAt: Date.now(), isOpen: true,
+            title,
+            org,
+            province: document.getElementById('adm-prov').value,
+            category: document.getElementById('adm-cat').value,
+            req: document.getElementById('adm-req').value || "Bachelor Degree",
+            deadline: document.getElementById('adm-date').value,
+            isExternal: true,
+            applyEmail: email,
+            sourceUrl: document.getElementById('adm-url').value,
+            desc: document.getElementById('adm-desc').value || "Please send your updated CV and Cover Letter to the official email address."
+        });
+        localStorage.setItem('af_smart_jobs_v2', JSON.stringify(jobs));
+        renderJobs(); updateAdminStats();
+        alert(" آگهی منبع خارجی با موفقیت به لیست کارها اضافه شد!");
+        document.getElementById('adm-title').value = '';
+        document.getElementById('adm-org').value = '';
+        document.getElementById('adm-email').value = '';
+        document.getElementById('adm-url').value = '';
+    }
+
+
+    function updateAdminStats(){
+        const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+        set('admin-total-jobs',jobs.length);set('admin-open-jobs',jobs.filter(j=>j.isOpen!==false).length);set('admin-total-apps',applications.length);
+    }
+
+    // Initialize Application
+    renderJobs();
+    renderCVInputs();
+    updateCV();
+    updateAdminStats();
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "@interviewflowai/talking-avatar": "https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.0/dist/index.js"
+  }
+}
+</script>
+<script type="module">
+  import { TalkingAvatar } from "@interviewflowai/talking-avatar";
+  let talkingAvatar = null;
+  window.initFreeTalkingAvatar = async function(){
+    const loading=document.getElementById('avatar-loading');
+    if(talkingAvatar){loading.classList.add('hidden');return;}
+    const host=document.getElementById('avatar-3d');
+    talkingAvatar=new TalkingAvatar({container:host});
+    await talkingAvatar.ready;
+    loading.classList.add('hidden');
+    document.getElementById('call-status').textContent='آواتار آماده است';
+  };
+  window.addEventListener('beforeunload',()=>{if(talkingAvatar)talkingAvatar.dispose();});
+</script>
+<script>
+/* Afghanistan Smart Jobs: shared API integration for search, text, voice and video chat. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const storedBase = localStorage.getItem('afsj_api_base') || '';
+  const apiBase = () => ( $('api-base')?.value || storedBase || (location.protocol.startsWith('http') ? location.origin : '')).replace(/\/$/, '');
+  const token = () => $('api-admin-token')?.value || sessionStorage.getItem('afsj_admin_token') || '';
+  const apiUrl = (path) => `${apiBase()}${path}`;
+  let remoteReady = false;
+
+  function status(message, good=false) {
+    const el=$('api-status'); if(!el) return;
+    el.textContent=message; el.style.color=good?'#047857':'#b45309';
+  }
+  async function request(path, options={}) {
+    if(!apiBase()) throw new Error('آدرس بک‌اند تنظیم نشده است.');
+    const headers={...(options.headers||{})};
+    if(options.body) headers['Content-Type']='application/json';
+    if(options.admin) headers.Authorization=`Bearer ${token()}`;
+    const res=await fetch(apiUrl(path),{...options,headers});
+    const data=await res.json().catch(()=>({detail:'پاسخ سرور قابل خواندن نیست.'}));
+    if(!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    return data;
+  }
+  function normalizeJob(j) {
+    return {...j, id:j.id, title:j.title||'عنوان نامشخص', org:j.org||j.organization||'سازمان نامشخص',
+      province:j.province||'مشخص نشده', category:j.category||'Other',
+      req:j.req||[j.education,j.experience].filter(Boolean).join('؛ ')||'در منبع مشخص نشده',
+      deadline:j.deadline||'', applyEmail:j.applyEmail||j.apply_email||'',
+      applyUrl:j.apply_url||j.applyUrl||'', sourceUrl:j.sourceUrl||j.source_url||'',
+      sourceName:j.source_name||j.sourceName||'منبع خارجی', desc:j.description||j.desc||'',
+      isExternal:true,isOpen:j.isOpen!==false&&j.status!=='closed'};
+  }
+
+  window.renderJobs = function() {
+    const list=$('jobs-list'); if(!list) return;
+    const kw=($('search-kw')?.value||'').trim().toLowerCase();
+    const prov=$('filter-prov')?.value||'', cat=$('filter-cat')?.value||'';
+    const filtered=(window.jobs || jobs || []).filter(j=>{
+      const text=[j.title,j.org,j.organization,j.province,j.category,j.req,j.education,j.experience,j.desc,j.description].join(' ').toLowerCase();
+      return (!kw||text.includes(kw))&&(!prov||j.province===prov)&&(!cat||j.category===cat);
+    }).sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+    const open=filtered.filter(j=>j.isOpen!==false).length;
+    if($('job-counter')) $('job-counter').textContent=`${open} بست باز در ${filtered.length} نتیجه`;
+    if(!filtered.length){list.innerHTML='<div class="card" style="text-align:center;color:#64748b">بستی با این مشخصات در بانک اطلاعاتی فعلی پیدا نشد. اتصال منابع را بررسی یا همگام‌سازی کنید.</div>';return;}
+    list.innerHTML=filtered.map(j=>{
+      const deadline=j.deadline?esc(j.deadline):'در منبع مشخص نشده';
+      const email=j.applyEmail?`<span>ایمیل درخواست: <strong dir="ltr">${esc(j.applyEmail)}</strong></span>`:'';
+      const apply=j.isOpen===false?'':(j.applyEmail?`<a class="btn btn-primary btn-sm" href="mailto:${esc(j.applyEmail)}?subject=${encodeURIComponent('Application for '+j.title)}">آماده‌سازی ایمیل درخواست</a>`:j.applyUrl?`<a class="btn btn-primary btn-sm" href="${esc(j.applyUrl)}" target="_blank" rel="noopener">فرم رسمی درخواست</a>`:'<span class="badge badge-orange">روش درخواست در منبع مشخص نشده</span>');
+      return `<article class="card job-card ${j.isOpen===false?'is-closed':'is-new'}">
+        <div class="job-head"><div><div class="job-title">${esc(j.title)}</div><div style="font-size:.88rem;font-weight:650;color:#475569">${esc(j.org)}</div></div><span class="badge ${j.isOpen===false?'badge-red':'badge-green'}">${j.isOpen===false?'بسته / منقضی':'آگهی منبع خارجی'}</span></div>
+        <div class="job-meta"><span>ولایت: <strong>${esc(j.province||'مشخص نشده')}</strong></span><span>بخش: <strong>${esc(j.category||'مشخص نشده')}</strong></span><span>تاریخ ختم: <strong>${deadline}</strong></span>${email}${j.salary?`<span>معاش: ${esc(j.salary)}</span>`:''}</div>
+        <div style="background:#f8fafc;border-radius:10px;padding:10px;font-size:.84rem;line-height:1.8"><strong>تحصیلات:</strong> ${esc(j.education||'در منبع مشخص نشده')}<br><strong>تجربه:</strong> ${esc(j.experience||'در منبع مشخص نشده')}</div>
+        ${j.desc?`<p style="font-size:.86rem;color:#334155;line-height:1.8">${esc(j.desc).slice(0,1100)}</p>`:''}
+        <div class="job-actions">${apply}${j.sourceUrl?`<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">مشاهده آگهی اصلی (${esc(j.sourceName)})</a>`:''}</div>
+      </article>`;
+    }).join('');
+  };
+
+  window.saveApiSettings = function() {
+    const base=($('api-base')?.value||'').trim().replace(/\/$/,'');
+    const t=($('api-admin-token')?.value||'').trim();
+    if(base) localStorage.setItem('afsj_api_base',base); else localStorage.removeItem('afsj_api_base');
+    if(t) sessionStorage.setItem('afsj_admin_token',t);
+    status('تنظیمات در همین مرورگر ذخیره شد. حالا اتصال را آزمایش کنید.');
+  };
+
+  window.testApiConnection = async function() {
+    try { const h=await request('/api/health'); status(`اتصال برقرار است؛ ${h.jobs} بست در بانک اطلاعاتی؛ هوش مصنوعی: ${h.ai_configured?'فعال':'کلید API تنظیم نشده'}.`,true); }
+    catch(e){status(`اتصال برقرار نشد: ${e.message}`);}
+  };
+
+  window.loadJobsFromAPI = async function(showStatus=false) {
+    try {
+      const data=await request('/api/jobs?limit=500');
+      if(data.jobs?.length){
+        jobs=data.jobs.map(normalizeJob);
+        localStorage.setItem('af_smart_jobs_v2',JSON.stringify(jobs));
+        remoteReady=true; window.renderJobs(); updateAdminStats?.();
+        if(showStatus) status(`${data.count} بست از بانک اطلاعاتی مرکزی دریافت شد.`,true);
+      } else if(showStatus) status('اتصال برقرار است، اما هنوز بست وارد بانک اطلاعاتی نشده است.');
+      return data;
+    } catch(e) { if(showStatus) status(`دریافت بست‌ها ناکام شد: ${e.message}`); return null; }
+  };
+
+  window.syncExternalJobs = async function() {
+    if(!token()){status('برای همگام‌سازی، رمز مدیر را وارد کنید.');return;}
+    status('در حال دریافت آگهی‌ها از ACBAR؛ لطفاً صفحه را نبندید…');
+    try {
+      const data=await request('/api/admin/sync/acbar?max_pages=3&max_details=60',{method:'POST',admin:true});
+      await loadJobsFromAPI(false);
+      status(`همگام‌سازی تمام شد: ${data.fetched} بررسی، ${data.inserted} جدید، ${data.updated} به‌روزرسانی.`,true);
+    } catch(e){status(`همگام‌سازی ناموفق: ${e.message}`);}
+  };
+
+  function jobCards(items) {
+    if(!items?.length) return '<p>در بانک اطلاعاتی بست منطبق پیدا نشد. می‌توانی عنوان وظیفه، رشته تحصیلی یا ولایت را دقیق‌تر بگویی.</p>';
+    return items.map(j=>{
+      const x=normalizeJob(j);
+      return `<div style="background:#f8fafc;padding:11px;margin-top:9px;border-radius:10px;border-right:3px solid #0f766e">
+        <strong>${esc(x.title)}</strong> — ${esc(x.org)}<br>
+        <small>ولایت: ${esc(x.province)} | ختم: ${esc(x.deadline||'نامشخص')}</small><br>
+        <small><b>تحصیلات:</b> ${esc(x.education||'در منبع مشخص نشده')}<br><b>تجربه:</b> ${esc(x.experience||'در منبع مشخص نشده')}</small><br>
+        ${x.applyEmail?`<small>ایمیل: <b dir="ltr">${esc(x.applyEmail)}</b></small><br>`:''}
+        ${x.applyUrl?`<a href="${esc(x.applyUrl)}" target="_blank" rel="noopener">فرم درخواست رسمی</a>`:''}
+        ${x.sourceUrl?` <a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">منبع آگهی</a>`:''}
+      </div>`;
+    }).join('');
+  }
+
+  window.sendChat = async function() {
+    const input=$('chat-input'); const message=input.value.trim(); if(!message)return;
+    addChatMsg(esc(message),'user'); input.value='';
+    const wait=document.createElement('div');wait.className='msg msg-ai';wait.textContent='در حال بررسی بست‌ها…';$('chat-box').appendChild(wait);$('chat-box').scrollTop=$('chat-box').scrollHeight;
+    let reply='';
+    try {
+      const cv=typeof collectCVData==='function'?collectCVData():{};
+      const profile={role:cv.role||'',province:cv.province||'',education:cv.education||'',languages:cv.languages||'',skills:cv.skills||'',summary:cv.summary||'',experiences:cv.experiences||[]};
+      const data=await request('/api/chat',{method:'POST',body:JSON.stringify({message,profile})});
+      reply=`${esc(data.reply||'پاسخی دریافت نشد.')} ${data.ai?'':'<br><small>جستجوی بانک اطلاعاتی؛ هوش مصنوعی مولد هنوز فعال نیست.</small>'}${jobCards(data.jobs||[])}`;
+    } catch(e) {
+      const words=message.toLowerCase().split(/\s+/).filter(x=>x.length>2);
+      const local=(jobs||[]).filter(j=>[j.title,j.org,j.province,j.req,j.desc].join(' ').toLowerCase().split(/\s+/).some(w=>words.includes(w))&&j.isOpen!==false).slice(0,8);
+      reply=`اتصال به سرور برقرار نشد (${esc(e.message)}). نتایج محلی زیر فقط از اطلاعات ذخیره‌شده در همین مرورگر است؛ این پاسخ هوش مصنوعی زنده نیست.${jobCards(local)}`;
+    }
+    wait.innerHTML=reply;$('chat-box').scrollTop=$('chat-box').scrollHeight;
+    if(typeof speakCallReply==='function') speakCallReply(reply);
+  };
+
+  window.addExternalJob = async function() {
+    const job={
+      title:$('adm-title')?.value.trim(), organization:$('adm-org')?.value.trim(),
+      province:$('adm-prov')?.value||'', category:$('adm-cat')?.value||'Other',
+      education:$('adm-req')?.value.trim()||'', experience:'', deadline:$('adm-date')?.value||null,
+      apply_email:$('adm-email')?.value.trim()||'', source_url:$('adm-url')?.value.trim()||'',
+      description:$('adm-desc')?.value.trim()||''
+    };
+    if(!job.title||!job.organization){alert('عنوان بست و نام سازمان الزامی است.');return;}
+    if(token()&&apiBase()){
+      try {
+        await request('/api/admin/jobs',{method:'POST',admin:true,body:JSON.stringify(job)});
+        await loadJobsFromAPI(false); alert('بست در بانک اطلاعاتی مرکزی ثبت شد.');
+      } catch(e){alert('ثبت در سرور ناکام شد: '+e.message);return;}
+    } else {
+      const localJob={id:Date.now(),createdAt:Date.now(),title:job.title,org:job.organization,province:job.province,category:job.category,req:job.education,deadline:job.deadline||'',isExternal:true,applyEmail:job.apply_email,sourceUrl:job.source_url,desc:job.description,isOpen:true};
+      jobs.unshift(localJob);localStorage.setItem('af_smart_jobs_v2',JSON.stringify(jobs));window.renderJobs();
+      alert('بست فقط در همین مرورگر ثبت شد؛ برای اشتراک میان همه کاربران، API و رمز مدیر را تنظیم کنید.');
+    }
+    ['adm-title','adm-org','adm-email','adm-url','adm-req','adm-desc'].forEach(id=>{if($(id))$(id).value='';});
+  };
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    const base=$('api-base'); if(base) base.value=storedBase;
+    const tokenInput=$('api-admin-token'); if(tokenInput) tokenInput.value='';
+    loadJobsFromAPI(false);
+  });
+})();
+
+</script>
+
+</body>
+</html>
