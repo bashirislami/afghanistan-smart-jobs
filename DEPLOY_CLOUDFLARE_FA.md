@@ -65,3 +65,22 @@ uv run pywrangler deploy
 - شناسه D1 محرمانه مانند رمز نیست، اما باید شناسه واقعی حساب خودت باشد.
 - پیش از ذخیره رزومه و اطلاعات شخصی، سیاست حریم خصوصی و سازوکار حذف حساب باید تکمیل شود.
 - پس از Deploy، مسیر `/api/health` و ثبت/خواندن یک آگهی آزمایشی را بررسی کن.
+
+
+## آزمایش محلی پیش از Deploy
+
+در محیطی که Python 3.13، Node.js و uv نصب است:
+
+```bash
+cd cloudflare
+uv sync
+uv run pywrangler dev
+```
+
+سپس در مرورگر مسیر `http://localhost:8787/api/health` را باز کن. برای آزمایش D1 محلی، ابتدا migration را روی دیتابیس محلی اجرا کن:
+
+```bash
+uv run pywrangler d1 migrations apply afghanistan-smart-jobs --local
+```
+
+این آزمایش محلی نیاز به توکن Cloudflare ندارد. انتشار عمومی اما نیازمند ورود به حساب Cloudflare و تنظیم شناسه واقعی D1 و Secrets است.
