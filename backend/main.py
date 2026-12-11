@@ -74,7 +74,7 @@ def admin_guard(authorization: Optional[str] = Header(default=None)):
 
 
 def normalize(s: str) -> str:
-    return re.sub(r'\\s+', ' ', (s or '').replace('\\xa0', ' ')).strip()
+    return re.sub(r'\s+', ' ', (s or '').replace('\xa0', ' ')).strip()
 
 PROVINCES = {
  'kabul':'Kabul','daykundi':'Daykundi','daikundi':'Daykundi','nuristan':'Nuristan','herat':'Herat','farah':'Farah','balkh':'Balkh','mazar':'Balkh','kandahar':'Kandahar','nangarhar':'Nangarhar','badakhshan':'Badakhshan','bamyan':'Bamyan','parwan':'Parwan','khost':'Khost','kunduz':'Kunduz','takhar':'Takhar','ghazni':'Ghazni','helmand':'Helmand','faryab':'Faryab','jawzjan':'Jowzjan','jowzjan':'Jowzjan','badghis':'Badghis','baghlan':'Baghlan','samangan':'Samangan','panjshir':'Panjshir','kapisa':'Kapisa','laghman':'Laghman','logar':'Logar','wardak':'Wardak','maidan wardak':'Wardak','paktea':'Paktia','paktia':'Paktia','paktika':'Paktika','kunar':'Kunar','nimroz':'Nimroz','ghor':'Ghor','uruzgan':'Uruzgan','zabul':'Zabul','sar-e pol':'Sar-e Pol'
@@ -125,19 +125,19 @@ def parse_acbar_detail(url: str, list_context: str = '') -> dict:
                 org = candidate; break
     if not org: org = 'Organization not stated'
 
-    location = first_match([r'Location\\s+(.+?)\\s+Category', r'Location\\s+(.+?)\\s+Published'], text)
+    location = first_match([r'Location\s+(.+?)\s+Category', r'Location\s+(.+?)\s+Published'], text)
     province = ''
     for key, value in PROVINCES.items():
         if key in (location or '').lower(): province = value; break
-    category_raw = first_match([r'Category\\s+(.+?)\\s+Published'], text)
+    category_raw = first_match([r'Category\s+(.+?)\s+Published'], text)
     category = infer_category(title + ' ' + category_raw) if category_raw else infer_category(title + ' ' + text[:2500])
-    education = first_match([r'Education\\s+(.+?)\\s+Experience', r'### Education\\s+(.+?)\\s+### Experience'], text)
-    experience = first_match([r'Experience\\s+(.+?)(?:About the Company|Job Summary|Job Requirements|Submission Guideline|Salary|Contract Duration)'], text)
-    salary = first_match([r'Salary\\s+(.+?)\\s+Contract Duration'], text)
-    published = first_match([r'Published\\s+(\\d{4}-\\d{2}-\\d{2})'], text)
-    deadline = first_match([r'(?:Closing Date|Deadline|Application Deadline)\\s*:?\\s*(\\d{4}-\\d{2}-\\d{2})'], text)
+    education = first_match([r'Education\s+(.+?)\s+Experience', r'### Education\s+(.+?)\s+### Experience'], text)
+    experience = first_match([r'Experience\s+(.+?)(?:About the Company|Job Summary|Job Requirements|Submission Guideline|Salary|Contract Duration)'], text)
+    salary = first_match([r'Salary\s+(.+?)\s+Contract Duration'], text)
+    published = first_match([r'Published\s+(\d{4}-\d{2}-\d{2})'], text)
+    deadline = first_match([r'(?:Closing Date|Deadline|Application Deadline)\s*:?\s*(\d{4}-\d{2}-\d{2})'], text)
     if not deadline:
-        deadline = first_match([r'(\\d{4}-\\d{2}-\\d{2})'], list_context)
+        deadline = first_match([r'(\d{4}-\d{2}-\d{2})'], list_context)
 
     submission_text = ''
     for heading in soup.find_all(['h2','h3','h4']):
@@ -152,7 +152,7 @@ def parse_acbar_detail(url: str, list_context: str = '') -> dict:
     if not submission_text:
         marker=re.search(r'Email / Application', text, re.I)
         if marker: submission_text=text[marker.start():marker.start()+3500]
-    emails = list(dict.fromkeys(re.findall(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}', submission_text, re.I)))
+    emails = list(dict.fromkeys(re.findall(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}', submission_text, re.I)))
     apply_email = emails[0] if emails else ''
     apply_url = ''
     for a in soup.find_all('a', href=True):
@@ -177,7 +177,7 @@ def parse_acbar_detail(url: str, list_context: str = '') -> dict:
                 val=normalize(sib.get_text(' ',strip=True))
                 if val and val.lower() not in {'job summary','job requirements','submission guideline'}: bits.append(val)
                 if len(' '.join(bits)) > 2200: break
-            description += '\\n'.join(bits) + '\\n'
+            description += '\n'.join(bits) + '\n'
     description = normalize(description)[:4500] or text[:1800]
     fp = hashlib.sha256((title.lower()+'|'+org.lower()+'|'+url.split('?')[0]).encode()).hexdigest()
     return dict(fingerprint=fp,title=title,organization=org,province=province,category=category,education=education,experience=experience,deadline=deadline or None,salary=salary,apply_email=apply_email,apply_url=apply_url,source_name='ACBAR',source_url=url,description=description,published_at=published or None,raw_text=text[:12000])
@@ -203,7 +203,7 @@ def scrape_acbar(max_pages=3, max_details=60):
                 candidate=normalize(parent.get_text(' ',strip=True))
                 if len(candidate) <= 1200 and normalize(a.get_text(' ',strip=True)).lower() in candidate.lower():
                     context=candidate
-                    if re.search(r'\\d{4}-\\d{2}-\\d{2}',candidate): break
+                    if re.search(r'\d{4}-\d{2}-\d{2}',candidate): break
             found.append((href,context))
         if len(found)>=max_details: break
     jobs=[]
@@ -262,7 +262,7 @@ def get_jobs(q: str='', province: str='', category: str='', open_only: bool=Fals
     if province: sql+=' AND province=?'; args.append(province)
     if category: sql+=' AND category=?'; args.append(category)
     if open_only: sql+=" AND status='open' AND (deadline IS NULL OR deadline >= date('now'))"
-    sql+=' ORDER BY COALESCE(deadline,\\'9999-12-31\\') ASC, fetched_at DESC LIMIT ?'; args.append(min(max(limit,1),500))
+    sql+=' ORDER BY COALESCE(deadline,\'9999-12-31\') ASC, fetched_at DESC LIMIT ?'; args.append(min(max(limit,1),500))
     with closing(db()) as c: rows=c.execute(sql,args).fetchall()
     return {'count':len(rows),'jobs':[row_to_dict(r) for r in rows]}
 
@@ -286,7 +286,7 @@ def add_manual_job(job: ManualJob):
 @app.post('/api/chat')
 async def chat(req: ChatRequest):
     message=normalize(req.message)
-    terms=[t for t in re.split(r'\\s+',message) if len(t)>2]
+    terms=[t for t in re.split(r'\s+',message) if len(t)>2]
     with closing(db()) as c:
         rows=c.execute("SELECT * FROM jobs WHERE status='open' AND (deadline IS NULL OR deadline>=date('now')) ORDER BY fetched_at DESC LIMIT 300").fetchall()
     candidates=[]
@@ -302,7 +302,7 @@ async def chat(req: ChatRequest):
                 'اگر تاریخ ختم، شرایط، تجربه یا ایمیل در داده‌ها موجود نیست، صریح بگو «در منبع مشخص نشده» و هرگز حدس نزن. '
                 'بست منقضی‌شده را پیشنهاد نکن. در مورد ایمیل/لینک درخواست، فقط مقدار واقعی موجود را بیان کن. پاسخ را به دری روان و خلاصه بده. '
                 'برای تناسب رزومه، کمبودهای شرایط را شفاف توضیح بده.')
-        payload={'model':OPENAI_MODEL,'temperature':0.2,'messages':[{'role':'system','content':system},{'role':'user','content':f'پروفایل کارجو: {profile}\\nبست‌های مرتبط (JSON): {json.dumps(matches,ensure_ascii=False)}\\nدرخواست کارجو: {message}'}]}
+        payload={'model':OPENAI_MODEL,'temperature':0.2,'messages':[{'role':'system','content':system},{'role':'user','content':f'پروفایل کارجو: {profile}\nبست‌های مرتبط (JSON): {json.dumps(matches,ensure_ascii=False)}\nدرخواست کارجو: {message}'}]}
         try:
             async with httpx.AsyncClient(timeout=45) as client:
                 resp=await client.post(f'{OPENAI_BASE_URL}/chat/completions',headers={'Authorization':f'Bearer {OPENAI_API_KEY}'},json=payload)
