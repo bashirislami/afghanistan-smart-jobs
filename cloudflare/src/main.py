@@ -45,7 +45,7 @@ async def first(stmt):
 
 
 async def run(stmt):
-    return await stmt.run()
+    return as_python(await stmt.run())
 
 
 def row_dict(row):
@@ -261,12 +261,12 @@ async def get_jobs(request: Request, q: str = "", province: str = "", category: 
 @app.post("/api/admin/sync/acbar", dependencies=[Depends(admin_guard)])
 async def sync_acbar(request: Request, max_pages: int = 2, max_details: int = 10):
     pages = min(max(max_pages, 1), 2)
-    details = min(max(max_details, 1), 10)
+    details = min(max(max_details, 1), 3)
     try:
         items = await scrape_acbar(pages, details)
         inserted, updated = await save_jobs(env_of(request), items)
         return {"ok": True, "source": "ACBAR", "fetched": len(items), "inserted": inserted,
-                "updated": updated, "message": "همگام‌سازی مرحله‌ای انجام شد؛ برای هر اجرا حداکثر ۱۰ جزئیات دریافت می‌شود."}
+                "updated": updated, "message": "همگام‌سازی مرحله‌ای انجام شد؛ برای هر اجرا حداکثر ۳ جزئیات دریافت می‌شود."}
     except Exception as exc:
         raise HTTPException(502, f"دریافت اطلاعات از ACBAR ناموفق بود: {str(exc)[:180]}")
 
