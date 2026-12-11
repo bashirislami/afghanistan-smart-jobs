@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY backend/requirements.txt ./requirements.txt
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY backend/main.py backend/sync_once.py ./
+COPY main.py sync_once.py .
 RUN mkdir -p /data
 ENV PORT=8000
 ENV DATABASE_PATH=/data/smart_jobs.db
