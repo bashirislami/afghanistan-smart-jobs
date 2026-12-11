@@ -252,7 +252,7 @@ def upsert_jobs(items):
             vals=[j.get(k,'') for k in cols]
             cur=c.execute('SELECT id FROM jobs WHERE fingerprint=?',(j['fingerprint'],)).fetchone()
             if cur:
-                c.execute('''UPDATE jobs SET title=?,organization=?,province=?,category=?,education=?,experience=?,deadline=?,salary=?,apply_email=?,apply_url=?,source_name=?,source_url=?,description=?,published_at=?,fetched_at=?,raw_text=?,status=CASE WHEN ? IS NOT NULL AND ? < CURRENT_DATE THEN 'closed' ELSE 'open' END WHERE fingerprint=?''',
+                c.execute('''UPDATE jobs SET title=?,organization=?,province=?,category=?,education=?,experience=?,deadline=?,salary=?,apply_email=?,apply_url=?,source_name=?,source_url=?,description=?,published_at=?,fetched_at=?,raw_text=?,status=CASE WHEN ? IS NOT NULL AND ? < CAST(CURRENT_DATE AS TEXT) THEN 'closed' ELSE 'open' END WHERE fingerprint=?''',
                   [j.get('title'),j.get('organization'),j.get('province'),j.get('category'),j.get('education'),j.get('experience'),j.get('deadline'),j.get('salary'),j.get('apply_email'),j.get('apply_url'),j.get('source_name'),j.get('source_url'),j.get('description'),j.get('published_at'),now,j.get('raw_text'),j.get('deadline'),j.get('deadline'),j['fingerprint']])
                 updated+=1
             else:
