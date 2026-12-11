@@ -1,6 +1,8 @@
 services:
   smart-jobs-api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: afghanistan-smart-jobs-api
     restart: unless-stopped
     env_file:
