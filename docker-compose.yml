@@ -1,0 +1,15 @@
+services:
+  smart-jobs-api:
+    build: ./backend
+    container_name: afghanistan-smart-jobs-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_PATH: /data/smart_jobs.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - smart_jobs_data:/data
+volumes:
+  smart_jobs_data:
