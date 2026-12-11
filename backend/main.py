@@ -6,12 +6,17 @@ from typing import Optional
 from urllib.parse import urljoin
 
 import httpx
+import psycopg
+from psycopg.rows import dict_row
 from bs4 import BeautifulSoup
 from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
+if DATABASE_URL.startswith('postgres://'):
+    DATABASE_URL = 'postgresql://' + DATABASE_URL[len('postgres://'):]
 DB_PATH = os.getenv('DATABASE_PATH', os.path.join(APP_DIR, 'smart_jobs.db'))
 ADMIN_TOKEN = os.getenv('ADMIN_TOKEN', '')
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', '')
@@ -41,16 +46,38 @@ class ManualJob(BaseModel):
     description: str = ''
 
 
+class DatabaseConnection:
+    """Small adapter so the existing parameterized SQL works with SQLite and PostgreSQL."""
+    def __init__(self, connection, postgres=False):
+        self.connection = connection
+        self.postgres = postgres
+
+    def execute(self, query, params=()):
+        if self.postgres:
+            query = query.replace('?', '%s')
+        return self.connection.execute(query, params)
+
+    def commit(self):
+        return self.connection.commit()
+
+    def close(self):
+        return self.connection.close()
+
+
 def db():
-    conn = sqlite3.connect(DB_PATH)
+    if DATABASE_URL:
+        conn = psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10)
+        return DatabaseConnection(conn, postgres=True)
+    conn = sqlite3.connect(DB_PATH, timeout=20)
     conn.row_factory = sqlite3.Row
-    return conn
+    return DatabaseConnection(conn)
 
 
 def init_db():
     with closing(db()) as c:
-        c.execute('''CREATE TABLE IF NOT EXISTS jobs (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint TEXT UNIQUE NOT NULL,
+        id_definition = 'BIGSERIAL PRIMARY KEY' if DATABASE_URL else 'INTEGER PRIMARY KEY AUTOINCREMENT'
+        c.execute(f'''CREATE TABLE IF NOT EXISTS jobs (
+            id {id_definition}, fingerprint TEXT UNIQUE NOT NULL,
             title TEXT NOT NULL, organization TEXT NOT NULL, province TEXT, category TEXT,
             education TEXT, experience TEXT, deadline TEXT, salary TEXT,
             apply_email TEXT, apply_url TEXT, source_name TEXT, source_url TEXT,
@@ -225,11 +252,11 @@ def upsert_jobs(items):
             vals=[j.get(k,'') for k in cols]
             cur=c.execute('SELECT id FROM jobs WHERE fingerprint=?',(j['fingerprint'],)).fetchone()
             if cur:
-                c.execute('''UPDATE jobs SET title=?,organization=?,province=?,category=?,education=?,experience=?,deadline=?,salary=?,apply_email=?,apply_url=?,source_name=?,source_url=?,description=?,published_at=?,fetched_at=?,raw_text=?,status=CASE WHEN ? IS NOT NULL AND ? < date('now') THEN 'closed' ELSE 'open' END WHERE fingerprint=?''',
+                c.execute('''UPDATE jobs SET title=?,organization=?,province=?,category=?,education=?,experience=?,deadline=?,salary=?,apply_email=?,apply_url=?,source_name=?,source_url=?,description=?,published_at=?,fetched_at=?,raw_text=?,status=CASE WHEN ? IS NOT NULL AND ? < CURRENT_DATE THEN 'closed' ELSE 'open' END WHERE fingerprint=?''',
                   [j.get('title'),j.get('organization'),j.get('province'),j.get('category'),j.get('education'),j.get('experience'),j.get('deadline'),j.get('salary'),j.get('apply_email'),j.get('apply_url'),j.get('source_name'),j.get('source_url'),j.get('description'),j.get('published_at'),now,j.get('raw_text'),j.get('deadline'),j.get('deadline'),j['fingerprint']])
                 updated+=1
             else:
-                c.execute('''INSERT OR IGNORE INTO jobs (fingerprint,title,organization,province,category,education,experience,deadline,salary,apply_email,apply_url,source_name,source_url,description,published_at,fetched_at,raw_text,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', vals[:15]+[now,vals[16], 'closed' if j.get('deadline') and j['deadline'] < date.today().isoformat() else 'open'])
+                c.execute('''INSERT INTO jobs (fingerprint,title,organization,province,category,education,experience,deadline,salary,apply_email,apply_url,source_name,source_url,description,published_at,fetched_at,raw_text,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(fingerprint) DO NOTHING''', vals[:15]+[now,vals[16], 'closed' if j.get('deadline') and j['deadline'] < date.today().isoformat() else 'open'])
                 inserted+=1
         c.execute("UPDATE jobs SET status='closed' WHERE deadline IS NOT NULL AND deadline < date('now')")
         c.commit()
@@ -250,7 +277,7 @@ def row_to_dict(row):
 @app.get('/api/health')
 def health():
     with closing(db()) as c:
-        count=c.execute('SELECT COUNT(*) FROM jobs').fetchone()[0]
+        count=c.execute('SELECT COUNT(*) AS count FROM jobs').fetchone()['count']
     return {'ok':True,'service':'Afghanistan Smart Jobs API','jobs':count,'ai_configured':bool(OPENAI_API_KEY),'time':datetime.now(timezone.utc).isoformat()}
 
 @app.get('/api/jobs')
