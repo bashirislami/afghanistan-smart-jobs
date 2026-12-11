@@ -1,0 +1,30 @@
+name: Smart Jobs CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Check Python syntax
+        run: python -m py_compile backend/main.py backend/sync_once.py
+      - name: Check frontend JavaScript syntax
+        run: node --check frontend/integration.js
+      - name: Check HTML file exists and is non-empty
+        run: test -s frontend/index.html
