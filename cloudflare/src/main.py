@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 import httpx
 from bs4 import BeautifulSoup
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from workers import asgi
 
@@ -27,15 +28,20 @@ def d1(env):
     return env.DB
 
 
+def as_python(value):
+    converter = getattr(value, "to_py", None)
+    return converter() if callable(converter) else value
+
+
 async def rows(stmt):
-    result = await stmt.all()
+    result = as_python(await stmt.all())
     if isinstance(result, dict):
-        return result.get("results", [])
-    return getattr(result, "results", [])
+        return [as_python(item) for item in result.get("results", [])]
+    return [as_python(item) for item in getattr(result, "results", [])]
 
 
 async def first(stmt):
-    return await stmt.first()
+    return as_python(await stmt.first())
 
 
 async def run(stmt):
@@ -43,7 +49,7 @@ async def run(stmt):
 
 
 def row_dict(row):
-    item = dict(row)
+    item = dict(as_python(row))
     item["isExternal"] = True
     item["isOpen"] = item.get("status") != "closed"
     item["req"] = "؛ ".join(x for x in (item.get("education"), item.get("experience")) if x)
@@ -321,3 +327,13 @@ async def chat(req: ChatRequest, request: Request):
 
 
 Default = asgi.entrypoint(app)
+
+
+@app.api_route("/{path:path}", methods=["GET", "HEAD"])
+async def serve_frontend(path: str, request: Request):
+    """Serve the frontend through the Workers Static Assets binding."""
+    env = env_of(request)
+    asset_path = path or "index.html"
+    response = await env.ASSETS.fetch(f"https://assets.local/{asset_path}")
+    body = await response.bytes()
+    return Response(content=body, status_code=response.status, headers=response.headers)
