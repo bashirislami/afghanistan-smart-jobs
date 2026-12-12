@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "afghanistan-smart-jobs",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "5ddc8b1d-e14a-40d3-aa6c-210cea020de5",
       "migrations_dir": "migrations"
     }
   ],
