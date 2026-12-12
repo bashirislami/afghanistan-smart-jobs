@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths:
       - "backend/**"
+      - "cloudflare/**"
       - "frontend/**"
+      - "README_FA.md"
+      - "DEPLOY_CLOUDFLARE_FA.md"
       - ".github/workflows/ci.yml"
   pull_request:
     branches: [main]
@@ -23,14 +26,30 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
       - name: Check Python syntax
-        run: python -m py_compile backend/main.py backend/sync_once.py
+        run: python -m py_compile backend/main.py backend/sync_once.py cloudflare/src/main.py
       - name: Run backend tests
         run: |
           pip install pytest
           python -m pytest -q
+      - name: Check Cloudflare configuration files
+        run: |
+          python -c "import json; json.loads(open('cloudflare/wrangler.jsonc').read().replace('// Set this to today\'s date', ''))" || python -c "import json5; json5.loads(open('cloudflare/wrangler.jsonc').read())"
+          python -c "import tomllib; tomllib.load(open('cloudflare/pyproject.toml','rb'))"
+          test -s cloudflare/migrations/0001_init.sql
       - name: Check frontend JavaScript syntax
         run: node --check frontend/integration.js
       - name: Check HTML file exists and is non-empty
         run: test -s frontend/index.html
 
-# Re-run validation on the latest frontend/backend tree.
+      - name: Set up Python 3.13 for Cloudflare Workers
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Resolve Cloudflare Worker dependencies
+        working-directory: cloudflare
+        run: uv sync
+      - name: Build Cloudflare Worker bundle (dry run)
+        working-directory: cloudflare
+        run: uv run pywrangler deploy --dry-run

@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "afghanistan-smart-jobs",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["python_workers"],
+  "assets": {
+    "directory": "../frontend/",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "afghanistan-smart-jobs",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "OPENAI_BASE_URL": "https://api.openai.com/v1",
+    "OPENAI_MODEL": "gpt-4o-mini"
+  }
+}
